@@ -139,6 +139,8 @@ Si algo sigue sin quedar claro, márcalo con ❓ y lo repasamos.
 
 **UsageStatsManager** — La parte de Android que da los totales de uso por app (lo que ves en Bienestar Digital).
 
+**Launcher** (pantalla de inicio) — La app que dibuja tu pantalla principal y el cajón de apps. Android deja cambiarla por otra. Controla qué íconos ves y en qué orden, pero no las apps que se abren desde notificaciones o desde otras apps.
+
 **Overlay** — Una pantalla que se dibuja encima de otra app. Así se muestra la fricción sobre TikTok.
 
 **Segundo plano** — Cuando una app sigue trabajando aunque no la estés viendo.
