@@ -11,25 +11,23 @@
 <!-- progreso:inicio -->
 **Avance total: 9 %** — 6 de 68 pasos
 
-```
-███░░░░░░░░░░░░░░░░░░░░░░░░░░░  9 %
-```
+🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ **9 %**
 
-📍 **Estás en:** Fase 0 — Orden y base
-🎯 **Meta actual:** Meta 0.1 · Repositorio en orden
-👣 **Siguiente paso:** Leer la portada (README) y confirmar que explica bien la tesis
+- 📍 **Estás en:** Fase 0 — Orden y base
+- 🎯 **Meta actual:** Meta 0.1 · Repositorio en orden
+- 👣 **Siguiente paso:** Leer la portada (README) y confirmar que explica bien la tesis
 
 | Fase | Avance | |
 |---|---|---|
-| Fase 0 — Orden y base | `███░░░░░░░` 33 % (6/18) | 📍 |
-| Fase 1 — Fundamentos de la investigación | `░░░░░░░░░░` 0 % (0/16) |  |
-| Fase 2 — Escuchar a las personas | `░░░░░░░░░░` 0 % (0/12) |  |
-| Fase 3 — Diseño | `░░░░░░░░░░` 0 % (0/4) |  |
-| Fase 4 — App recolectora (v0.1) | `░░░░░░░░░░` 0 % (0/5) |  |
-| Fase 5 — Contrato (v0.2) y piloto | `░░░░░░░░░░` 0 % (0/4) |  |
-| Fase 6 — Estudio formal | `░░░░░░░░░░` 0 % (0/4) |  |
-| Fase 7 — Análisis y modelo | `░░░░░░░░░░` 0 % (0/2) |  |
-| Fase 8 — Escritura y defensa | `░░░░░░░░░░` 0 % (0/3) |  |
+| Fase 0 — Orden y base | 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ 33 % (6/18) | 📍 |
+| Fase 1 — Fundamentos de la investigación | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/16) |  |
+| Fase 2 — Escuchar a las personas | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/12) |  |
+| Fase 3 — Diseño | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/4) |  |
+| Fase 4 — App recolectora (v0.1) | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/5) |  |
+| Fase 5 — Contrato (v0.2) y piloto | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/4) |  |
+| Fase 6 — Estudio formal | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/4) |  |
+| Fase 7 — Análisis y modelo | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/2) |  |
+| Fase 8 — Escritura y defensa | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/3) |  |
 
 <sub>Calculado con `node scripts/progreso.mjs`.</sub>
 <!-- progreso:fin -->

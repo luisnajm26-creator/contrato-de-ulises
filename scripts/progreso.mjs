@@ -49,9 +49,10 @@ function leerRoadmap(texto) {
   return fases
 }
 
+// Cuadros de colores: en GitHub se distinguen mejor que los caracteres de bloque
 function barra(fraccion, ancho) {
   const llenos = Math.round(fraccion * ancho)
-  return '█'.repeat(llenos) + '░'.repeat(ancho - llenos)
+  return '🟩'.repeat(llenos) + '⬜'.repeat(ancho - llenos)
 }
 
 function porcentaje(hechos, total) {
@@ -75,14 +76,12 @@ function generarBloque(fases) {
   const lineas = []
   lineas.push(`**Avance total: ${pct} %** — ${hechos} de ${total} pasos`)
   lineas.push('')
-  lineas.push('```')
-  lineas.push(`${barra(hechos / (total || 1), 30)}  ${pct} %`)
-  lineas.push('```')
+  lineas.push(`${barra(hechos / (total || 1), 20)} **${pct} %**`)
   lineas.push('')
   if (faseActual) {
-    lineas.push(`📍 **Estás en:** ${faseActual.id} — ${faseActual.nombre}`)
-    if (siguiente?.meta) lineas.push(`🎯 **Meta actual:** ${siguiente.meta}`)
-    if (siguiente) lineas.push(`👣 **Siguiente paso:** ${sinEnlaces(siguiente.texto)}`)
+    lineas.push(`- 📍 **Estás en:** ${faseActual.id} — ${faseActual.nombre}`)
+    if (siguiente?.meta) lineas.push(`- 🎯 **Meta actual:** ${siguiente.meta}`)
+    if (siguiente) lineas.push(`- 👣 **Siguiente paso:** ${sinEnlaces(siguiente.texto)}`)
   } else {
     lineas.push('🎉 **Todas las fases están completas.**')
   }
@@ -94,7 +93,7 @@ function generarBloque(fases) {
     const t = f.pasos.length
     const p = porcentaje(h, t)
     const marca = p === 100 ? '✅' : f === faseActual ? '📍' : ''
-    lineas.push(`| ${f.id} — ${f.nombre} | \`${barra(h / (t || 1), 10)}\` ${p} % (${h}/${t}) | ${marca} |`)
+    lineas.push(`| ${f.id} — ${f.nombre} | ${barra(h / (t || 1), 10)} ${p} % (${h}/${t}) | ${marca} |`)
   }
   lineas.push('')
   lineas.push(`<sub>Calculado con \`node scripts/progreso.mjs\` a partir de [ROADMAP.md](ROADMAP.md).</sub>`)
