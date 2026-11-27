@@ -31,6 +31,8 @@ La app funciona igual:
 2. En el momento de la tentación, la app le recuerda lo que él mismo decidió y le pone **fricción**: pequeños obstáculos que lo hacen pensar antes de seguir.
 3. Si cumple, gana libertad poco a poco (niveles, como en un videojuego).
 
+**Lo que no es:** no sataniza las redes sociales ni a quien las usa, y no cura ni diagnostica nada: solo ayuda a mejorar hábitos. Y aunque la idea gira alrededor de la libertad, hay que decirlo claro: mientras el contrato está vigente, la app **sí limita** al usuario. Esa libertad la cede él mismo, por un bien que él eligió.
+
 **Lo importante:** ningún candado técnico aguanta si alguien quiere saltárselo (puede desinstalar la app, usar el navegador u otro teléfono). Por eso la aportación de la tesis **no** es bloquear mejor que el control parental, sino **diseñar mejor el compromiso**.
 
 Detalle de cómo funciona el contrato: [diseno/contrato.md](../diseno/contrato.md).
@@ -52,7 +54,7 @@ Estas preguntas guían todo el proyecto. Se afinarán con el asesor.
 
 - **La idea es para todo público.**
 - **El estudio empieza con personas adultas** (18 años o más), porque con menores de edad hacen falta más permisos éticos (padres, asentimiento, comité). Los adolescentes quedan para una etapa posterior.
-- Ver [etica.md](etica.md).
+- Ver [etica.md](../etica.md).
 
 ## 6. Pendiente de definir con el asesor
 

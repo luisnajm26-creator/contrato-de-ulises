@@ -6,6 +6,15 @@ Una entrada por decisión: qué se decidió, qué alternativas había y por qué
 
 ---
 
+### 2026-11-27 · Postura ética: no satanizar, solo hábitos, honestidad sobre la libertad
+- **Decisión:** el proyecto dice claramente que (1) no sataniza las redes ni a quien las usa, (2) solo ayuda a mejorar hábitos, y (3) **sí quita libertad** mientras el contrato está vigente, una libertad que el usuario cede por un bien que él eligió. La ética pasa a ser un documento vivo y visible ([etica.md](etica.md)), que se revisa en cada fase.
+- **Alternativas:** seguir diciendo "sin quitarte la libertad".
+- **Por qué:** decir que no se quita libertad no era del todo cierto, y esa incongruencia sería un problema ante el comité de ética y ante los usuarios.
+
+### 2026-11-27 · Revisiones con pasos que se reabren
+- **Decisión:** lo que el autor lee se anota en [revisiones.md](revisiones.md). Si un documento cambia después, su paso en la hoja de ruta se reabre para volver a leerlo.
+- **Por qué:** así siempre se sabe qué está revisado en su versión actual.
+
 ### 2026-11-27 · Los niveles son opcionales
 - **Decisión:** al escribir el contrato, el usuario elige si quiere niveles (empezar estricto y ganar libertad) o un contrato fijo.
 - **Por qué:** coherente con la idea central: el usuario escoge sus propias cadenas.

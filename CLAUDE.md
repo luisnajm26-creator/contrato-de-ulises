@@ -17,6 +17,8 @@ Este archivo es el mapa para retomar el proyecto en cualquier sesión, porque el
 - **Explicar antes de avanzar.** Cada concepto nuevo se explica en palabras simples, con un ejemplo, y se agrega al [glosario](docs/glosario.md). Preguntar si quedó claro.
 - **Ideas nuevas al archivo, no al chat.** Si se me ocurre algo que no es para la meta actual, lo anoto en la sección de Claude de [Ideas.md](Ideas.md) y lo menciono en una línea.
 - **El autor aprueba.** Un documento pasa de 🟡 Borrador a 🟢 Revisado solo cuando el autor lo dice. No marcar pasos de "revisar y aprobar" por mi cuenta.
+- **Revisiones:** cuando el autor dice que leyó algo, anotar su opinión en [docs/revisiones.md](docs/revisiones.md) y marcar el paso. Si después cambio ese documento, **reabrir el paso** (`[ ]` + *reabierto AAAA-MM-DD: motivo*) para que lo vuelva a leer.
+- **Ética en todo:** cualquier cambio de diseño se contrasta con [docs/etica.md](docs/etica.md). Postura: no satanizar, solo hábitos, y honestidad sobre la libertad (la app **sí** limita; la libertad la cede el usuario).
 - **Español siempre:** respuestas, documentos, comentarios del código y commits.
 - **Las fases lejanas se detallan al llegar a ellas**, no antes.
 
@@ -39,8 +41,10 @@ bitacora/          un archivo por mes: días, resúmenes semanales y mensuales
 docs/
   README.md        índice de documentos con su estado
   glosario.md      conceptos en palabras simples
+  etica.md         postura ética (documento vivo, nunca se da por terminado)
   decisiones.md    bitácora de decisiones
-  investigacion/   planteamiento, metodología, encuesta, estudio, ética, lecturas
+  revisiones.md    qué leyó el autor y qué opinó
+  investigacion/   planteamiento, metodología, encuesta, estudio, lecturas
   diseno/          cómo funciona el contrato
   tecnico/         arquitectura, esquema de datos, servidor, IA
 scripts/

@@ -9,12 +9,16 @@ Todos los documentos del proyecto, ordenados por tema.
 ```mermaid
 mindmap
   root((Contrato de Ulises))
+    Ética
+      Autonomía
+      Privacidad
+      Riesgos
+      Consentimiento
     Investigación
       Planteamiento
       Metodología
       Encuesta
       Estudio
-      Ética
       Lecturas
     Diseño
       Contrato
@@ -40,13 +44,14 @@ mindmap
 |---|---|---|---|
 | **General** | | | |
 | [glosario.md](glosario.md) | Cada concepto explicado en palabras simples | 🔵 | |
+| [etica.md](etica.md) | ⚖️ Postura, autonomía, privacidad, riesgos, consentimiento | 🔵 🟡 | |
 | [decisiones.md](decisiones.md) | Qué se decidió y por qué | 🔵 | |
+| [revisiones.md](revisiones.md) | Qué leyó el autor y qué opinó | 🔵 | |
 | **Investigación** | | | |
 | [planteamiento.md](investigacion/planteamiento.md) | El problema, la idea y las preguntas | 🟡 | |
 | [metodologia.md](investigacion/metodologia.md) | Cómo se trabaja (DSR, DCU, CRISP-DM, Kanban) | 🟡 | Cómo se conectan |
 | [encuesta-borrador.md](investigacion/encuesta-borrador.md) | Borrador de la encuesta (falta adaptar a público general) | 🟡 | |
 | [estudio.md](investigacion/estudio.md) | Cómo se comprobará si funciona | 🟡 | Etapas del estudio |
-| [etica.md](investigacion/etica.md) | Consentimiento, privacidad, protocolo de malestar | 🟡 | |
 | [lecturas.md](investigacion/lecturas.md) | Estudios por leer y fichas | 🔵 | |
 | **Diseño** | | | |
 | [contrato.md](diseno/contrato.md) | Cómo funciona el contrato | 🟡 | Recorrido · niveles |

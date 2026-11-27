@@ -2,7 +2,7 @@
 
 # ⛵ Contrato de Ulises
 
-**Una app para equilibrar el uso del celular sin quitarte la libertad:<br/>los límites los escribes tú, con la cabeza fría.**
+**Una app para mejorar tus hábitos con el celular:<br/>tú decides, con la cabeza fría, qué libertad le cedes.**
 
 Proyecto de tesis · Licenciatura en Ciencias Computacionales · UAEH
 
@@ -17,18 +17,18 @@ Proyecto de tesis · Licenciatura en Ciencias Computacionales · UAEH
 ## 📊 Progreso del proyecto
 
 <!-- progreso:inicio -->
-**Avance total: 9 %** — 6 de 68 pasos
+**Avance total: 9 %** — 7 de 75 pasos
 
 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ **9 %**
 
 - 📍 **Estás en:** Fase 0 — Orden y base
 - 🎯 **Meta actual:** Meta 0.1 · Repositorio en orden
-- 👣 **Siguiente paso:** Leer la portada (README) y confirmar que explica bien la tesis
+- 👣 **Siguiente paso:** Releer las secciones nuevas de la portada: "Lo que esta app es, y lo que no es" y "Ética"
 
 | Fase | Avance | |
 |---|---|---|
-| Fase 0 — Orden y base | 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ 33 % (6/18) | 📍 |
-| Fase 1 — Fundamentos de la investigación | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/16) |  |
+| Fase 0 — Orden y base | 🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜ 37 % (7/19) | 📍 |
+| Fase 1 — Fundamentos de la investigación | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/22) |  |
 | Fase 2 — Escuchar a las personas | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/12) |  |
 | Fase 3 — Diseño | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/4) |  |
 | Fase 4 — App recolectora (v0.1) | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/5) |  |
@@ -69,7 +69,7 @@ flowchart LR
     C -.->|"cada semana puedes<br/>renegociar tu contrato"| A
 ```
 
-- **Tú escribes el contrato.** La app no te impone nada: tú decides tus límites cuando estás tranquilo.
+- **Tú escribes el contrato.** La app no te impone nada que no hayas elegido: tú decides tus límites cuando estás tranquilo.
 - **Fricción en vez de candados.** Al querer saltarte tu límite, la app te pone pequeños obstáculos que crecen cada vez: una pregunta, un mensaje que tú mismo te escribiste, una espera, escribir por qué quieres entrar.
 - **Niveles.** Empiezas con un contrato más estricto y ganas libertad con los días cumplidos.
 - **Un testigo, no un espía.** Si quieres, una persona de confianza recibe un aviso **solo** si rompes el contrato. Nunca ve tus mensajes ni lo que usas.
@@ -78,6 +78,12 @@ flowchart LR
 ### ¿Qué la hace diferente?
 
 Ningún candado técnico aguanta si alguien quiere saltárselo: siempre se puede desinstalar la app, usar el navegador u otro teléfono. Por eso esta tesis **no** intenta bloquear mejor que el control parental. Intenta **diseñar mejor el compromiso**: que respetar tu propio límite sea más fácil que romperlo.
+
+### Lo que esta app es, y lo que no es
+
+- **No sataniza nada.** Las redes sociales, los videos y los juegos también conectan, informan y entretienen. El problema no es usarlos, sino usarlos en automático y en contra de lo que uno mismo quiere. Tampoco juzga a quien los usa.
+- **Solo ayuda a mejorar hábitos.** No cura, no diagnostica y no resuelve problemas de salud mental. Si algo va más allá de un hábito, lo correcto es buscar ayuda profesional.
+- **Sí quita libertad, y lo dice.** Mientras el contrato está vigente, la app limita lo que puedes hacer en el momento. Esa libertad no te la quita la app por su cuenta: **la cedes tú**, con la cabeza fría, por un bien que tú mismo elegiste. Y siempre puedes recuperarla: renegociando tu contrato o saliéndote de él, aunque cueste un poco.
 
 ### ¿Qué se va a investigar?
 
@@ -103,9 +109,18 @@ El proyecto avanza **despacio y en orden**: una meta a la vez. El detalle de cad
 
 ---
 
-## 🔒 Privacidad: la regla de oro
+## ⚖️ Ética
 
-La app registra **cuándo y cuánto** usas cada app. **Nunca el contenido**: ni mensajes, ni videos, ni lo que escribes. Ningún dato de participantes se sube a este repositorio.
+Una app que limita lo que haces y registra cómo usas tu celular tiene que ganarse la confianza. Estos son sus compromisos:
+
+- 🔒 **Privacidad:** registra **cuándo y cuánto** usas cada app, **nunca el contenido** (ni mensajes, ni videos, ni lo que escribes). Ningún dato de participantes se sube a este repositorio.
+- 🗝️ **Autonomía:** solo limita lo que tú elegiste limitar, y siempre puedes renegociar o salirte.
+- 🚑 **Nunca bloquea lo esencial:** llamadas, mapas, emergencias.
+- 🙅 **No castiga ni avergüenza:** romper el contrato no te hace mala persona; la app no usa culpa ni trucos para retenerte.
+- 👁️ **El testigo no es un espía:** solo se entera si rompes el contrato, y no puede usarse para controlar a nadie.
+- 🧒 **Menores de edad:** solo en una etapa posterior, con permiso de sus padres, su propio asentimiento y aprobación ética.
+
+El documento completo, que se irá puliendo durante todo el proyecto: **[docs/etica.md](docs/etica.md)**.
 
 ---
 
@@ -116,11 +131,13 @@ La app registra **cuándo y cuánto** usas cada app. **Nunca el contenido**: ni 
 | Ver cuánto falta y qué sigue | [ROADMAP.md](ROADMAP.md) |
 | Saber qué se hizo cada día | [bitacora/](bitacora/) |
 | Entender una palabra o un concepto | [docs/glosario.md](docs/glosario.md) |
+| Conocer los compromisos éticos | [docs/etica.md](docs/etica.md) |
+| Ver qué documentos ya revisó el autor | [docs/revisiones.md](docs/revisiones.md) |
 | Ver todos los documentos y su estado | [docs/](docs/) |
 | Saber por qué se decidió algo | [docs/decisiones.md](docs/decisiones.md) |
 | Ver o dejar ideas sueltas | [Ideas.md](Ideas.md) |
 
-**Orden de lectura sugerido:** esta portada → [glosario](docs/glosario.md) → [planteamiento](docs/investigacion/planteamiento.md) → [cómo funciona el contrato](docs/diseno/contrato.md) → [hoja de ruta](ROADMAP.md).
+**Orden de lectura sugerido:** esta portada → [glosario](docs/glosario.md) → [planteamiento](docs/investigacion/planteamiento.md) → [cómo funciona el contrato](docs/diseno/contrato.md) → [ética](docs/etica.md) → [hoja de ruta](ROADMAP.md).
 
 **Estado de los documentos:**
 🟡 Borrador (falta que el autor lo revise) · 🟢 Revisado y aprobado · 🔵 Vivo (se actualiza siempre)

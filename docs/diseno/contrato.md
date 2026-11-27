@@ -15,7 +15,8 @@
 7. **Nunca se bloquea:** llamadas, mapas, tareas escolares y apps de emergencia.
 8. **No ser invasiva:** gastar la menor batería y memoria posible (se mide).
 9. **Complementa, no reemplaza**, la relación con la familia o la persona de apoyo, ni la ayuda profesional.
-10. **Libertad para entrar y salir del contrato; firmeza dentro de él.** La "mano dura" no la impone la app: la eligió el propio usuario con la cabeza fría.
+10. **Honestidad sobre la libertad.** Mientras el contrato está vigente, la app **sí** limita lo que el usuario puede hacer, y no se esconde: lo dice claramente. Esa libertad la cede el propio usuario, con la cabeza fría, por un bien que él eligió. Libertad para entrar y salir del contrato; firmeza dentro de él.
+11. **No satanizar.** Ninguna app ni ningún contenido es "malo" por sí mismo, y la app nunca juzga ni avergüenza al usuario. Solo ayuda a que el uso coincida con lo que él quiere.
 
 ## 2. El recorrido, paso a paso
 

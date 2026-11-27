@@ -7,20 +7,23 @@
 - **Se trabaja una meta a la vez.** No se empieza la siguiente hasta terminar la actual.
 - Las fases lejanas están poco detalladas a propósito: **se detallan al llegar a ellas**, con lo aprendido hasta ese momento.
 - Las fechas son **tentativas**. Se ajustan con el asesor, sin culpa: ir lento es parte del plan.
+- **Revisiones:** cuando el autor lee un documento, se marca su paso y se anota su opinión en [docs/revisiones.md](docs/revisiones.md). Si el documento cambia después, el paso **se reabre** (`[ ]` + *reabierto AAAA-MM-DD: motivo*) y se vuelve a leer.
+- **La hoja de ruta es del autor:** sus propias dudas, pasos o cambios se agregan aquí cuando quiera.
+- **La ética no es una fase:** se revisa en cada una ([docs/etica.md](docs/etica.md)).
 
 <!-- progreso:inicio -->
-**Avance total: 9 %** — 6 de 68 pasos
+**Avance total: 9 %** — 7 de 75 pasos
 
 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ **9 %**
 
 - 📍 **Estás en:** Fase 0 — Orden y base
 - 🎯 **Meta actual:** Meta 0.1 · Repositorio en orden
-- 👣 **Siguiente paso:** Leer la portada (README) y confirmar que explica bien la tesis
+- 👣 **Siguiente paso:** Releer las secciones nuevas de la portada: "Lo que esta app es, y lo que no es" y "Ética"
 
 | Fase | Avance | |
 |---|---|---|
-| Fase 0 — Orden y base | 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ 33 % (6/18) | 📍 |
-| Fase 1 — Fundamentos de la investigación | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/16) |  |
+| Fase 0 — Orden y base | 🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜ 37 % (7/19) | 📍 |
+| Fase 1 — Fundamentos de la investigación | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/22) |  |
 | Fase 2 — Escuchar a las personas | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/12) |  |
 | Fase 3 — Diseño | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/4) |  |
 | Fase 4 — App recolectora (v0.1) | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/5) |  |
@@ -68,7 +71,8 @@ gantt
 - [x] Organizar los documentos en carpetas: investigación, diseño, técnico (2026-11-27)
 - [x] Crear la hoja de ruta, la bitácora, el glosario y la barra de progreso (2026-11-27)
 - [x] Publicar el repositorio en GitHub (público, licencia MIT) (2026-11-27)
-- [ ] Leer la portada (README) y confirmar que explica bien la tesis
+- [x] Leer la portada (README) y confirmar que explica bien la tesis (2026-11-27, ver [revisiones](docs/revisiones.md))
+- [ ] Releer las secciones nuevas de la portada: "Lo que esta app es, y lo que no es" y "Ética"
 
 ### Meta 0.2 · Entender los conceptos (sin prisa)
 - [ ] Leer el glosario y marcar con ❓ lo que no quede claro
@@ -77,7 +81,7 @@ gantt
 - [ ] Revisar y aprobar [cómo funciona el contrato](docs/diseno/contrato.md)
 - [ ] Revisar y aprobar la [metodología](docs/investigacion/metodologia.md)
 - [ ] Revisar y aprobar el [diseño del estudio](docs/investigacion/estudio.md)
-- [ ] Revisar y aprobar [ética](docs/investigacion/etica.md)
+- [ ] Revisar y aprobar [ética](docs/etica.md)
 - [ ] Leer por encima la parte técnica (arquitectura, datos, servidor, IA) sin necesidad de dominarla todavía
 
 ### Meta 0.3 · Confirmar las reglas del juego
@@ -114,6 +118,14 @@ gantt
 - [ ] Justificación
 - [ ] Alcances y limitaciones
 - [ ] Revisión del protocolo con el asesor
+
+### Meta 1.4 · Ética (se sigue puliendo en todas las fases)
+- [ ] Revisar con el asesor la postura ética del proyecto (no satanizar, solo hábitos, honestidad sobre la libertad)
+- [ ] Averiguar qué pide el comité de ética de la UAEH y en qué momento
+- [ ] Leer sobre la ética de los *nudges* y del diseño persuasivo
+- [ ] Consultar con un psicólogo los riesgos (culpa, ansiedad, uso del testigo como control)
+- [ ] Borrador del consentimiento informado
+- [ ] Borrador del aviso de privacidad
 
 ---
 
