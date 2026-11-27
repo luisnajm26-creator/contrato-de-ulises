@@ -1,0 +1,56 @@
+# Bitácora de decisiones
+
+> **Estado:** 🔵 Vivo — se agrega una entrada cada vez que se decide algo.
+
+Una entrada por decisión: qué se decidió, qué alternativas había y por qué. La más reciente va arriba.
+
+---
+
+### 2026-11-27 · Bajar el ritmo: una meta a la vez
+- **Decisión:** el proyecto avanza despacio, una meta a la vez, y cada documento lo revisa y aprueba el autor antes de seguir.
+- **Por qué:** en pocas sesiones se juntaron demasiadas ideas y conceptos. Primero hay que entenderlos y ordenarlos; un plan que el autor no entiende no sirve.
+
+### 2026-11-27 · Proyecto de código abierto en GitHub
+- **Decisión:** todo el proyecto (documentos, bitácora, código) vive en un repositorio público con licencia MIT.
+- **Por qué:** transparencia, que otros puedan aprender y reutilizarlo, y no perder el contexto entre sesiones.
+- **Cuidado:** nunca subir datos de participantes ni detalles personales de familiares o casos cercanos.
+
+### 2026-11-27 · La idea es para todo público
+- **Decisión:** la app no se limita a estudiantes universitarios. El estudio empieza con personas adultas en general; los adolescentes quedan para una etapa posterior.
+- **Alternativas:** solo universitarios (más fáciles de reclutar, pero una muestra muy limitada).
+- **Por qué:** el problema no es exclusivo de los estudiantes. Con menores de edad hacen falta más permisos éticos.
+- **Consecuencia:** la encuesta borrador (pensada para universitarios) se adaptará a público general en la Fase 2.
+
+### 2026-11-27 · La versión 1 es una app recolectora
+- **Decisión:** la v0.1 solo registra datos (no bloquea). El contrato llega en la v0.2.
+- **Alternativas:** construir el contrato completo desde la v1.
+- **Por qué:** permite probar primero lo más riesgoso (que el servicio sobreviva en Huawei y no gaste batería), junta datos de línea base y alimenta al modelo desde temprano.
+
+### 2026-11-27 · Encuesta exploratoria antes de programar
+- **Decisión:** aplicar una encuesta en Google Forms (enero de 2027) antes de cerrar los requisitos.
+- **Por qué:** justifica el problema con datos propios, valida parámetros (hora de corte, 45 min, frecuencia del ánimo, duración del estudio) y sirve para reclutar participantes.
+
+### 2026-11-27 · Servidor en una laptop propia con Linux
+- **Decisión:** Debian + PostgreSQL + API en TypeScript + Grafana, en Docker.
+- **Alternativas:** Supabase, un VPS de pago.
+- **Por qué:** gratis, se aprende y es portable gracias a Docker. Riesgos documentados en [tecnico/servidor.md](tecnico/servidor.md). Falta confirmar con la facultad si se permite guardar ahí los datos del estudio.
+
+### 2026-11-27 · Los parámetros no se cambian por fases del estudio
+- **Decisión:** se guardan los segmentos crudos; los parámetros de análisis se prueban después y los de intervención se fijan en el piloto o se sortean por día.
+- **Alternativas:** fases y subfases con distintos valores (30 s, frecuencia del ánimo, horas sin latido).
+- **Por qué:** cambiarlos por fases mezcla su efecto con el del tiempo (cansancio, novedad, exámenes) y le da al modelo datos inconsistentes.
+
+### 2026-11-27 · El día lógico empieza a las 05:00
+- **Por qué:** con corte a medianoche, el límite diario se reiniciaría en plena desvelada. Se confirmará con la encuesta (P20–P22).
+
+### 2026-11-27 · Android primero, con Capacitor + plugin nativo
+- **Decisión:** React + TypeScript + Vite + Capacitor (como Mitzi), con el servicio de accesibilidad, el overlay y el registro en código nativo y SQLite.
+- **Por qué:** el servicio debe funcionar sin el WebView. iOS limita demasiado el análisis de uso.
+
+### 2026-11-27 · El caso cercano es solo un piloto de diseño
+- **Decisión:** el caso cercano que motivó el proyecto sirve como piloto de diseño (sus datos no entran en la tesis). El estudio formal es con 20–30 personas adultas.
+- **Por qué:** hay sesgo por la cercanía; los menores requieren más permisos éticos.
+
+### 2026-11-27 · La IA solo sugiere
+- **Decisión:** los niveles se mueven con reglas transparentes; el modelo solo propone cambios que el usuario acepta o rechaza.
+- **Por qué:** si una caja negra quita libertad, se siente injusto y se pierde la confianza.

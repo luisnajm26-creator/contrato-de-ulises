@@ -1,0 +1,18 @@
+# Datos de participantes y respuestas de encuestas: NUNCA al repositorio
+datos/
+*.csv
+*.xlsx
+
+# Secretos
+.env
+.env.*
+
+# Dependencias y compilados (cuando haya código)
+node_modules/
+dist/
+release/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
