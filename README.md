@@ -17,19 +17,19 @@ Proyecto de tesis · Licenciatura en Ciencias Computacionales · UAEH
 ## 📊 Progreso del proyecto
 
 <!-- progreso:inicio -->
-**Avance total: 7 %** — 5 de 68 pasos
+**Avance total: 9 %** — 6 de 68 pasos
 
 ```
-██░░░░░░░░░░░░░░░░░░░░░░░░░░░░  7 %
+███░░░░░░░░░░░░░░░░░░░░░░░░░░░  9 %
 ```
 
 📍 **Estás en:** Fase 0 — Orden y base
 🎯 **Meta actual:** Meta 0.1 · Repositorio en orden
-👣 **Siguiente paso:** Publicar el repositorio en GitHub (público, licencia MIT)
+👣 **Siguiente paso:** Leer la portada (README) y confirmar que explica bien la tesis
 
 | Fase | Avance | |
 |---|---|---|
-| Fase 0 — Orden y base | `███░░░░░░░` 28 % (5/18) | 📍 |
+| Fase 0 — Orden y base | `███░░░░░░░` 33 % (6/18) | 📍 |
 | Fase 1 — Fundamentos de la investigación | `░░░░░░░░░░` 0 % (0/16) |  |
 | Fase 2 — Escuchar a las personas | `░░░░░░░░░░` 0 % (0/12) |  |
 | Fase 3 — Diseño | `░░░░░░░░░░` 0 % (0/4) |  |

@@ -9,19 +9,19 @@
 - Las fechas son **tentativas**. Se ajustan con el asesor, sin culpa: ir lento es parte del plan.
 
 <!-- progreso:inicio -->
-**Avance total: 7 %** — 5 de 68 pasos
+**Avance total: 9 %** — 6 de 68 pasos
 
 ```
-██░░░░░░░░░░░░░░░░░░░░░░░░░░░░  7 %
+███░░░░░░░░░░░░░░░░░░░░░░░░░░░  9 %
 ```
 
 📍 **Estás en:** Fase 0 — Orden y base
 🎯 **Meta actual:** Meta 0.1 · Repositorio en orden
-👣 **Siguiente paso:** Publicar el repositorio en GitHub (público, licencia MIT)
+👣 **Siguiente paso:** Leer la portada (README) y confirmar que explica bien la tesis
 
 | Fase | Avance | |
 |---|---|---|
-| Fase 0 — Orden y base | `███░░░░░░░` 28 % (5/18) | 📍 |
+| Fase 0 — Orden y base | `███░░░░░░░` 33 % (6/18) | 📍 |
 | Fase 1 — Fundamentos de la investigación | `░░░░░░░░░░` 0 % (0/16) |  |
 | Fase 2 — Escuchar a las personas | `░░░░░░░░░░` 0 % (0/12) |  |
 | Fase 3 — Diseño | `░░░░░░░░░░` 0 % (0/4) |  |
@@ -69,7 +69,7 @@ gantt
 - [x] Reunir las ideas iniciales en documentos (2026-10-17 a 2026-11-27)
 - [x] Organizar los documentos en carpetas: investigación, diseño, técnico (2026-11-27)
 - [x] Crear la hoja de ruta, la bitácora, el glosario y la barra de progreso (2026-11-27)
-- [ ] Publicar el repositorio en GitHub (público, licencia MIT)
+- [x] Publicar el repositorio en GitHub (público, licencia MIT) (2026-11-27)
 - [ ] Leer la portada (README) y confirmar que explica bien la tesis
 
 ### Meta 0.2 · Entender los conceptos (sin prisa)
