@@ -7,7 +7,7 @@
 ## 1. Principios de diseño
 
 1. **El usuario escribe el contrato:** qué apps, cuánto tiempo, a qué horas, y un **mensaje para su yo futuro** que verá al intentar romperlo.
-2. **Niveles visibles con progreso tipo videojuego.** Al inicio hay más restricciones; se liberan con días cumplidos.
+2. **Niveles opcionales, con progreso tipo videojuego.** Quien los activa empieza con más restricciones y las libera con días cumplidos. Quien no, mantiene un contrato fijo. **Cada quien escoge sus cadenas.**
 3. **Reglas transparentes.** Los niveles suben y bajan con reglas que el usuario entiende. La inteligencia artificial solo **sugiere**; nunca quita libertad por su cuenta.
 4. **Fricción en vez de bloqueo total.** Ej.: "Vas a abrir TikTok a la 1 am. Espera 30 segundos y escribe por qué."
 5. **Testigo opcional:** una persona de confianza que **solo** recibe un aviso si se rompe el contrato. No ve mensajes, historial ni tiempos. Esa es la diferencia entre un contrato y un espionaje.
@@ -32,7 +32,13 @@ flowchart TD
     E -- "Emergencia" --> J["Desbloqueo corto<br/>(queda registrado)"]
 ```
 
-## 3. Niveles
+## 3. Niveles (opcionales)
+
+Al escribir su contrato, el usuario elige:
+- **Con niveles:** empieza estricto y gana libertad con los días cumplidos (tabla de abajo).
+- **Sin niveles:** sus límites se quedan fijos hasta que él los cambie en la renegociación semanal.
+
+Para el estudio se registra qué eligió cada quien. Ojo: quien elige niveles quizá ya está más motivado, así que comparar a los dos grupos no prueba que los niveles funcionen (se reporta solo como dato descriptivo).
 
 | Nivel | Ejemplo de reglas | Fricción | Cómo se sube |
 |---|---|---|---|

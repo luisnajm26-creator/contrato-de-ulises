@@ -6,6 +6,11 @@ Una entrada por decisión: qué se decidió, qué alternativas había y por qué
 
 ---
 
+### 2026-11-27 · Los niveles son opcionales
+- **Decisión:** al escribir el contrato, el usuario elige si quiere niveles (empezar estricto y ganar libertad) o un contrato fijo.
+- **Por qué:** coherente con la idea central: el usuario escoge sus propias cadenas.
+- **Consecuencia para el estudio:** se registra la elección; la comparación entre quienes eligen niveles y quienes no es solo descriptiva, porque se eligen a sí mismos.
+
 ### 2026-11-27 · Bajar el ritmo: una meta a la vez
 - **Decisión:** el proyecto avanza despacio, una meta a la vez, y cada documento lo revisa y aprueba el autor antes de seguir.
 - **Por qué:** en pocas sesiones se juntaron demasiadas ideas y conceptos. Primero hay que entenderlos y ordenarlos; un plan que el autor no entiende no sirve.
