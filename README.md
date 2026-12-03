@@ -17,9 +17,9 @@ Proyecto de tesis · Licenciatura en Ciencias Computacionales · UAEH
 ## 📊 Progreso del proyecto
 
 <!-- progreso:inicio -->
-**Avance total: 9 %** — 7 de 75 pasos
+**Avance total: 11 %** — 8 de 76 pasos
 
-🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ **9 %**
+🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ **11 %**
 
 - 📍 **Estás en:** Fase 0 — Orden y base
 - 🎯 **Meta actual:** Meta 0.1 · Repositorio en orden
@@ -31,7 +31,7 @@ Proyecto de tesis · Licenciatura en Ciencias Computacionales · UAEH
 | Fase 1 — Fundamentos de la investigación | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/22) |  |
 | Fase 2 — Escuchar a las personas | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/12) |  |
 | Fase 3 — Diseño | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/4) |  |
-| Fase 4 — App recolectora (v0.1) | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/5) |  |
+| Fase 4 — App recolectora (v0.1) | 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ 17 % (1/6) |  |
 | Fase 5 — Contrato (v0.2) y piloto | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/4) |  |
 | Fase 6 — Estudio formal | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/4) |  |
 | Fase 7 — Análisis y modelo | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0 % (0/2) |  |

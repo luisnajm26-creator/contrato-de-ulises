@@ -6,6 +6,13 @@ Una entrada por decisión: qué se decidió, qué alternativas había y por qué
 
 ---
 
+### 2026-12-03 · Así quedó instalada la laptop del servidor (adelantado de la Fase 4)
+- **Decisión:** Debian 13 estable sin escritorio, con el disco **cifrado (LUKS + LVM)**, **Secure Boot encendido**, root apagado (se usa `sudo`), **SSH solo con llave**, actualizaciones de seguridad automáticas **sin reinicio automático** y la tapa sin suspender. Detalles en [servidor.md](tecnico/servidor.md), sección 5.
+- **Alternativas:** Ubuntu Server LTS; disco sin cifrar (arranca solo después de un apagón); apagar Secure Boot; entrar por SSH con contraseña.
+- **Por qué:** Debian es muy estable y ligero para una laptop modesta. El cifrado y la llave protegen datos de salud mental de personas reales. Secure Boot funcionó sin tocarlo, así que no había motivo para apagarlo.
+- **Costo que se acepta:** después de un apagón, alguien tiene que escribir la frase de cifrado en la laptop. Por eso las actualizaciones no la reinician solas.
+- **Se adelantó** porque preparar la laptop no depende de nada más. Sigue pendiente preguntar a la facultad si los datos reales pueden guardarse en un equipo personal.
+
 ### 2026-11-27 · Postura ética: no satanizar, solo hábitos, honestidad sobre la libertad
 - **Decisión:** el proyecto dice claramente que (1) no sataniza las redes ni a quien las usa, (2) solo ayuda a mejorar hábitos, y (3) **sí quita libertad** mientras el contrato está vigente, una libertad que el usuario cede por un bien que él eligió. La ética pasa a ser un documento vivo y visible ([etica.md](etica.md)), que se revisa en cada fase.
 - **Alternativas:** seguir diciendo "sin quitarte la libertad".

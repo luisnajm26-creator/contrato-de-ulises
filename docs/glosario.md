@@ -153,6 +153,58 @@ Si algo sigue sin quedar claro, márcalo con ❓ y lo repasamos.
 
 **API** — La "ventanilla" del servidor: el teléfono le envía datos siguiendo unas reglas acordadas.
 
+**Linux** — Un sistema operativo gratuito y de código abierto, como Windows pero libre. Casi todos los servidores del mundo lo usan.
+
+**Debian** — Una versión ("distribución") de Linux muy estable, pensada para durar años sin sorpresas. Es la que lleva el servidor del proyecto.
+
+**BIOS / UEFI** — El pequeño programa que vive en la tarjeta madre y se ejecuta **antes** que Windows o Linux. Revisa el equipo y decide desde dónde arrancar (el disco, una USB…). UEFI es la versión moderna; mucha gente le sigue diciendo BIOS. Ejemplo: en las laptops Acer se entra con la tecla F2 al encenderla.
+
+**RAM** (memoria) — La "mesa de trabajo" de la computadora: lo que está usando en este momento. Se borra al apagar. Más RAM = más programas abiertos a la vez sin que se trabe. La laptop del servidor tiene 4 GB.
+
+**HDD / SSD** — Los dos tipos de disco donde se guardan los archivos aunque se apague. El **HDD** (disco duro) tiene un plato que gira, como un tocadiscos: es lento y se desgasta con los años. El **SSD** no tiene partes que se muevan: es mucho más rápido y aguanta mejor los golpes. La laptop del servidor trae un HDD de 1 TB.
+
+**Menú de arranque** — Una lista que aparece al encender la computadora (en Acer, con F12) para elegir desde dónde arrancar esa vez, por ejemplo desde una USB, sin cambiar nada de forma permanente.
+
+**Secure Boot** (arranque seguro) — Una opción de la BIOS que solo deja arrancar sistemas "firmados", es decir, que traen un sello de que nadie los alteró. Debian trae ese sello, así que no hace falta apagarlo.
+
+**Imagen ISO / netinst** — Un archivo que es la copia exacta de un disco de instalación. La *netinst* de Debian es la versión pequeña: trae lo mínimo y descarga el resto por internet durante la instalación.
+
+**USB de arranque** — Una memoria USB preparada para que la computadora pueda encender desde ella en vez de desde su disco. Al prepararla se borra todo lo que tenía.
+
+**Partición** — Un "cuarto" dentro de un disco. Un disco puede dividirse en varias particiones, y Windows le pone una letra (C:, F:…) a cada una que entiende. Limpiar un disco (por ejemplo con `diskpart` → `clean`) borra todas sus particiones.
+
+**Rufus** — Un programa gratuito para Windows que convierte una imagen ISO en una USB de arranque.
+
+**Suma de verificación** (*hash*, SHA256) — Una "huella digital" de un archivo: un código largo que cambia por completo si el archivo cambia aunque sea un poquito. Si la huella del archivo que bajaste es igual a la que publica Debian, el archivo llegó completo y nadie lo alteró.
+
+**SSH** — Una forma segura (cifrada) de manejar otra computadora desde la tuya, escribiendo comandos como si estuvieras sentado frente a ella. Así se administra el servidor desde la PC, sin teclado ni pantalla en la laptop.
+
+**Llave SSH** (pública y privada) — Un par de archivos que sirven para entrar por SSH sin contraseña. La **pública** es como un **candado**: se le da al servidor y no pasa nada si alguien la ve. La **privada** es la **única llave** que abre ese candado y nunca sale de tu PC. Es mucho más difícil de adivinar o robar que una contraseña.
+
+**Dirección IP (local)** — El "número de casa" de un aparato dentro de la red de tu casa, por ejemplo `192.168.1.50`. Sirve para que la PC encuentre a la laptop. El módem la reparte y puede cambiar, así que más adelante se le "aparta" una fija.
+
+**apt** — La "tienda de programas" de Debian, pero desde la terminal. `apt update` revisa qué hay de nuevo y `apt upgrade` lo instala. Ejemplo: `sudo apt install htop` instala el programa htop.
+
+**Actualizaciones automáticas** (`unattended-upgrades`) — Un programa que cada día instala solo los parches de seguridad de Debian, sin que nadie tenga que acordarse. No reinicia la laptop por su cuenta.
+
+**GRUB** — El "recepcionista" que aparece al encender una computadora con Linux: muestra un menú corto y arranca el sistema elegido. Si no tocas nada, a los pocos segundos elige la primera opción.
+
+**Terminal / línea de comandos** — Una pantalla de puro texto donde se le dan órdenes a la computadora escribiéndolas, en vez de dar clics. El servidor no tiene ventanas: todo se hace así.
+
+**root** (superusuario) — La cuenta de Linux que puede hacer **todo**, incluso borrar el sistema entero. Es como la llave maestra de un edificio. En el servidor la cuenta root se deja **sin contraseña** (apagada) y se usa `sudo`.
+
+**sudo** — Una palabra que se pone antes de un comando para hacerlo "como administrador" por un momento, por ejemplo `sudo apt update`. Pide tu contraseña. Así no se anda todo el tiempo con la llave maestra en la mano, y queda registro de quién hizo qué.
+
+**Nombre del equipo** (*hostname*) — El nombre con el que una computadora se presenta en la red de la casa, como el nombre en un gafete. El servidor se llama `ulises`.
+
+**LVM** — Una forma flexible de repartir un disco: en vez de paredes fijas, usa "mamparas" que se pueden mover después (agrandar o achicar espacios sin reinstalar). En el servidor va **dentro** del disco cifrado con LUKS.
+
+**ext4** — El "formato" más común para guardar archivos en Linux, como NTFS en Windows: la forma en que se ordenan los archivos dentro de una partición.
+
+**Swap** (área de intercambio) — Un pedazo del disco que Linux usa como RAM de emergencia cuando la memoria se llena. Es mucho más lento que la RAM, pero evita que los programas se cierren de golpe.
+
+**Frase de cifrado** (*passphrase*) — La contraseña que abre un disco cifrado con LUKS. Se pide cada vez que la computadora enciende. **Si se pierde, los datos se pierden para siempre:** nadie puede recuperarlos, ni siquiera con el disco en la mano. Por eso se guarda en un lugar seguro.
+
 **Docker** — Una forma de empaquetar programas para que funcionen igual en cualquier computadora.
 
 **Grafana** — Un programa para hacer paneles con gráficas en tiempo real.

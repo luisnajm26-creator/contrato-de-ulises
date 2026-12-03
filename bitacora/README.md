@@ -12,6 +12,7 @@ Un archivo por mes (`AAAA-MM.md`). Cada archivo tiene:
 |---|---|
 | [Octubre 2026](2026-10.md) | Nace la idea del Contrato de Ulises |
 | [Noviembre 2026](2026-11.md) | Muchas ideas en poco tiempo; se ordena todo y se baja el ritmo |
+| [Diciembre 2026](2026-12.md) | La laptop vieja se convierte en servidor con Debian *(en curso)* |
 
 ## Plantilla de un día
 

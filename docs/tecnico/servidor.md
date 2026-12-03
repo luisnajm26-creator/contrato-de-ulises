@@ -73,10 +73,56 @@ Cómo evitarlo:
 - Tasa de respuesta a las preguntas de ánimo (detecta la fatiga a tiempo).
 - Alertas en "modo sombra" con 2, 4, 8 y 12 h sin latido, para elegir el umbral (ver [esquema-datos.md](esquema-datos.md), sección 6).
 
-## 5. Pendientes
+## 5. Lo que ya se hizo
 
-- [ ] Revisar la laptop: modelo, RAM, disco, estado de la batería.
+### 5.1 La laptop (revisada el 2026-12-02)
+
+| | |
+|---|---|
+| Modelo | Acer Aspire ES1-431 (N15Q5), fabricada en enero de 2016 |
+| Procesador | Intel Celeron N3050 (2 núcleos, 1.6 GHz): modesto, pero gasta muy poca luz |
+| RAM | 4 GB |
+| Disco | Disco duro (HDD) de 1 TB, Seagate ST1000LM024 (de los que giran) |
+| Batería | Por fuera se ve bien (no está hinchada). Le queda el **88 %** de su capacidad original (2.21 de 2.50 Ah) |
+| BIOS | InsydeH2O V1.13, **sin contraseñas**. Modo UEFI y Secure Boot encendido |
+
+No se apuntan números de serie: el repositorio es público.
+
+### 5.2 Instalación de Debian (2026-12-02 y 03)
+
+- **Sistema:** Debian 13.8 "trixie" (estable), imagen *netinst* de amd64. La huella SHA256 de la imagen se comparó con la que publica Debian antes de usarla.
+- **USB de arranque:** grabada con Rufus 4.16 en modo DD.
+- **Disco:** particionado guiado con **LVM dentro de LUKS** (todo el disco, todos los archivos en una partición, más swap). Windows se borró por completo; la contraseña olvidada de Windows no hizo falta.
+- **Sin escritorio.** Solo "servidor SSH" y "utilidades estándar del sistema".
+- **Secure Boot se dejó encendido:** Debian arranca con su programa firmado (*shim*).
+- **root sin contraseña** (cuenta apagada). El usuario del autor administra con `sudo`.
+- **No se participa** en la encuesta de uso de paquetes (*popularity-contest*).
+
+### 5.3 Primeros pasos de seguridad (2026-12-03)
+
+- **SSH solo con llave** (ed25519, creada en la PC del autor y protegida con una frase). Se apagaron la entrada con contraseña y la entrada de root (`/etc/ssh/sshd_config.d/10-seguridad.conf`). Se comprobó desde la PC que la laptop rechaza las contraseñas.
+- **Actualizaciones automáticas** con `unattended-upgrades`, **sin reinicio automático** (ver la sección 5.4).
+- **No se duerme al cerrar la tapa** (`HandleLidSwitch=ignore` en `/etc/systemd/logind.conf.d/tapa.conf`). Se comprobó con la tapa cerrada.
+
+### 5.4 Cosas que conviene saber
+
+- **Después de un apagón, la laptop se queda esperando la frase de cifrado.** Mientras nadie la escriba en la laptop, el servidor no funciona. Por eso no se reinicia sola con las actualizaciones. Así protege los datos; si molesta, más adelante se puede estudiar el desbloqueo remoto.
+- **Arranque en las Acer:** la laptop no recordaba la entrada de arranque de Debian y se quedaba reiniciando. El programa *shim* mostró un menú y se eligió **"Always continue boot"**. Si algún día vuelve a pasar, la alternativa es indicarle a la BIOS que confíe en el archivo de arranque de Debian (*Security → Select an UEFI file as trusted for executing*).
+- **Al grabar la USB, Rufus fallaba** con "otro proceso lo está usando". La causa era un programa de la PC que revisa los discos todo el tiempo. Se resolvió cerrándolo mientras se grababa la USB. La memoria SanDisk Cruzer trae además un "CD" de fábrica (U3), inofensivo.
+- **La IP local de la laptop la reparte el módem** y puede cambiar. No se apunta aquí.
+
+## 6. Pendientes
+
+- [x] Revisar la laptop: modelo, RAM, disco, estado de la batería. (2026-12-02)
+- [x] Instalar Debian con disco cifrado. (2026-12-03)
+- [x] SSH solo con llave, actualizaciones automáticas y tapa sin suspender. (2026-12-03)
 - [ ] Preguntar a la facultad dónde se pueden guardar los datos del estudio.
+- [ ] Apartar una IP fija para la laptop en el módem.
+- [ ] Revisar la salud del disco duro (SMART). Si se ve cansado, cambiarlo por un SSD.
+- [ ] Firewall (`ufw`).
+- [ ] Instalar Docker.
 - [ ] Elegir túnel: Cloudflare Tunnel (con dominio) o Tailscale Funnel.
-- [ ] Instalar Debian con disco cifrado y Docker.
+- [ ] PostgreSQL, API y Grafana.
+- [ ] Respaldos 3-2-1.
 - [ ] Prueba: apagar la laptop 2 h y verificar que no llegan alertas falsas y que no se pierden datos.
+- [ ] Decidir si la laptop también da servicios personales (ver la idea 6 del autor en [Ideas.md](../../Ideas.md)).

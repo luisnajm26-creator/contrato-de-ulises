@@ -23,6 +23,7 @@ Yo:
 3.- Contactar con creadores de contenido enfocados en este tipo de temas para poder darle difusion al proyecto.
 4.- Que la app no sea invasiva y dañe el dispostivo alentandolo en segundo plano, se buscara optimizar en mayor medida que la app pueda trabajar sin alentar el sistema del telefono.
 5.- ¿Y si no es una app sino un launcher? Se tiene más libertad, por ejemplo para reacomodar el acceso rápido o cosas así. (2026-11-27)
+6.- Que la laptop del servidor también sea mi servidor personal: Minecraft, una nube para mis dispositivos, Plex, Glance, Portainer, Nextcloud, Tailscale, Obsidian + Syncthing, n8n, Home Assistant, un panel de la red y más. Hay que explotar bien esta laptop vieja. (2026-12-02)
 ...
 
 ---
@@ -55,3 +56,25 @@ En la tesis esto se puede apoyar en el **paternalismo libertario** (Thaler y Sun
 - **Su costo:** cambiar la pantalla de inicio es lo más invasivo que se le puede pedir a alguien (pierde sus widgets, carpetas y costumbres). Eso puede subir el abandono del estudio. Además, hacer un buen launcher es mucho trabajo.
 - **Ya existen** launchers minimalistas (Olauncher, Before Launcher…), así que también habría que diferenciarse.
 - **Propuesta:** la app sigue siendo el centro (servicio + datos + contrato) y el launcher es un **modo opcional** más adelante. En la encuesta se puede preguntar si cambiarían su pantalla de inicio. Hay que probar si los Huawei dejan cambiar el launcher predeterminado.
+
+**Tu idea 6 (servidor personal en la misma laptop):** sí se puede: Debian es la base y casi todo eso corre en Docker encima. La instalación de hoy (Debian cifrado, sin escritorio, con SSH) sirve igual para todo. El límite no es Debian, es el equipo: **Celeron N3050 (2 núcleos, muy modesto), 4 GB de RAM y un disco duro HDD de 2016**. Se decide después de terminar el servidor de la tesis, una cosa a la vez.
+
+| Servicio | ¿Le alcanza a esta laptop? |
+|---|---|
+| Tailscale | ✅ Ligero. Ya está en el plan del servidor (túnel). |
+| Portainer, Glance | ✅ Ligeros (administrar Docker y una página de inicio con todo). |
+| Syncthing (+ Obsidian) | ✅ Ligero. Sincroniza carpetas entre dispositivos; buena "nube" sencilla. |
+| Home Assistant (versión contenedor) | ✅ Razonable. |
+| n8n | 🟡 Cabe, pero usa memoria. |
+| Nextcloud | 🟡 Funciona, pero lento con este procesador y un HDD. Syncthing hace casi lo mismo gastando mucho menos. |
+| Plex | 🟡 Solo si los videos se reproducen tal cual. Convertir video al vuelo (transcodificar) es demasiado para este procesador. Alternativa libre: Jellyfin. |
+| Minecraft | 🔴 Lo más pesado de la lista. Con 1 o 2 jugadores tal vez, con tirones. Bedrock pesa menos que Java. |
+
+Propuestas de Claude para la misma laptop:
+- **AdGuard Home** (o Pi-hole): bloquea anuncios y rastreadores para toda la red de la casa. Muy ligero. Podría ser el "panel de la red".
+- **Uptime Kuma**: avisa si algún servicio se cae. Le sirve también al servidor de la tesis.
+- **La mejora que más rinde:** cambiar el HDD por un SSD. Después, si se puede, más RAM.
+
+Dos cuidados:
+- **Los datos del estudio van primero.** Son datos de salud mental de personas reales: cada servicio extra es una puerta más que cuidar. Los servicios personales, solo dentro de Tailscale (nunca públicos) y separados de la base de datos de la tesis.
+- **Memoria:** PostgreSQL + API + Grafana ya ocupan cerca de 1 GB. Con 4 GB caben unos pocos servicios más, no todos a la vez.
