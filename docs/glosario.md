@@ -187,6 +187,20 @@ Si algo sigue sin quedar claro, márcalo con ❓ y lo repasamos.
 
 **Actualizaciones automáticas** (`unattended-upgrades`) — Un programa que cada día instala solo los parches de seguridad de Debian, sin que nadie tenga que acordarse. No reinicia la laptop por su cuenta.
 
+**SMART** — Un "chequeo médico" que los discos se hacen a sí mismos: cuentan cuántas horas llevan encendidos, si tienen sectores dañados y si están por fallar. En Linux se lee con el programa `smartctl`.
+
+**Puerto** — Una "puerta con número" de una computadora. Cada servicio escucha en la suya: SSH en la 22, las páginas web en la 80 y la 443. Ejemplo: "abrir el puerto 22" es dejar pasar a quien toque esa puerta.
+
+**Firewall** (cortafuegos, `ufw`) — El "guardia de la entrada": revisa quién toca cada puerta y solo deja pasar lo que está en su lista. En el servidor todo está cerrado, salvo SSH desde la red de la casa.
+
+**DHCP** — El "repartidor de números" del módem: cada vez que un aparato se conecta, le presta una dirección IP. Como solo la presta, puede darle otra distinta otro día.
+
+**Reserva de DHCP** (IP fija) — Pedirle al módem que a cierto aparato **siempre** le dé el mismo número. Así la PC siempre sabe dónde encontrar al servidor.
+
+**Dirección MAC** — El "número de serie" de la tarjeta de red de un aparato (por ejemplo `C8-FF-28-…`). No cambia, y con él el módem reconoce a quién le reserva cada IP. Cada tarjeta tiene la suya: el WiFi y el cable de una misma laptop tienen MAC distintas.
+
+**mDNS** (nombres `.local`) — Una forma de encontrar aparatos por su **nombre** dentro de la casa, sin saber su IP. La PC "pregunta en voz alta" *¿quién es MichoServer.local?* y la laptop contesta *¡yo, y estoy en tal número!*. En Linux lo hace el programa `avahi-daemon`.
+
 **GRUB** — El "recepcionista" que aparece al encender una computadora con Linux: muestra un menú corto y arranca el sistema elegido. Si no tocas nada, a los pocos segundos elige la primera opción.
 
 **Terminal / línea de comandos** — Una pantalla de puro texto donde se le dan órdenes a la computadora escribiéndolas, en vez de dar clics. El servidor no tiene ventanas: todo se hace así.

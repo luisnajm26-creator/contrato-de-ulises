@@ -103,13 +103,28 @@ No se apuntan números de serie: el repositorio es público.
 - **SSH solo con llave** (ed25519, creada en la PC del autor y protegida con una frase). Se apagaron la entrada con contraseña y la entrada de root (`/etc/ssh/sshd_config.d/10-seguridad.conf`). Se comprobó desde la PC que la laptop rechaza las contraseñas.
 - **Actualizaciones automáticas** con `unattended-upgrades`, **sin reinicio automático** (ver la sección 5.4).
 - **No se duerme al cerrar la tapa** (`HandleLidSwitch=ignore` en `/etc/systemd/logind.conf.d/tapa.conf`). Se comprobó con la tapa cerrada.
+- **Firewall `ufw`:** todo lo que entra se niega, salvo SSH (puerto 22) y mDNS (puerto 5353) desde la red de la casa (IPv4). Se comprobó desde la PC: el 22 responde y el 80 está cerrado.
+- **Se encuentra por nombre** (`<nombre>.local`, con `avahi-daemon`), porque la IP local puede cambiar. En la PC del autor, el atajo `ssh servidor` (archivo `~/.ssh/config`) usa ese nombre y fuerza IPv4.
 
-### 5.4 Cosas que conviene saber
+### 5.4 Salud del disco (SMART, 2026-12-03)
+
+- Resultado general: **PASSED**. **Cero** sectores dañados, reasignados o pendientes.
+- 4 385 horas encendido (se usó poco), 32 °C (máximo histórico 47 °C).
+- Ojo con **Load_Cycle_Count = 46 713** (veces que estaciona la aguja). Los discos de laptop aguantan unas 300 000 o más, pero encendido día y noche puede subir rápido: hay que vigilarlo.
+- `smartd` quedó vigilando el disco en segundo plano.
+- Veredicto: **sirve para el servidor**. Sigue en pie cambiarlo por un SSD algún día, y los respaldos son obligatorios de todas formas.
+
+### 5.5 Cosas que conviene saber
 
 - **Después de un apagón, la laptop se queda esperando la frase de cifrado.** Mientras nadie la escriba en la laptop, el servidor no funciona. Por eso no se reinicia sola con las actualizaciones. Así protege los datos; si molesta, más adelante se puede estudiar el desbloqueo remoto.
 - **Arranque en las Acer:** la laptop no recordaba la entrada de arranque de Debian y se quedaba reiniciando. El programa *shim* mostró un menú y se eligió **"Always continue boot"**. Si algún día vuelve a pasar, la alternativa es indicarle a la BIOS que confíe en el archivo de arranque de Debian (*Security → Select an UEFI file as trusted for executing*).
 - **Al grabar la USB, Rufus fallaba** con "otro proceso lo está usando". La causa era un programa de la PC que revisa los discos todo el tiempo. Se resolvió cerrándolo mientras se grababa la USB. La memoria SanDisk Cruzer trae además un "CD" de fábrica (U3), inofensivo.
 - **La IP local de la laptop la reparte el módem** y puede cambiar. No se apunta aquí.
+- **El internet de la casa es Starlink.** Eso significa:
+  - Su módem **no permite reservar una IP fija** ni elegir el rango que reparte. Por eso se usa el nombre `.local` (mDNS) en vez de una IP fija.
+  - Comparte la IP pública entre clientes (**CGNAT**): abrir puertos no funcionaría. Confirma que hace falta un **túnel** (sección 3.1).
+  - Da direcciones **IPv6 públicas** a cada aparato. El firewall las tiene cerradas; se comprobó que SSH por IPv6 no responde.
+- **La laptop está conectada por WiFi.** Basta por ahora. Si se mueve a la sala con cable, hay que buscarle un lugar alto, firme y ventilado, a salvo de los gatos.
 
 ## 6. Pendientes
 
@@ -117,9 +132,11 @@ No se apuntan números de serie: el repositorio es público.
 - [x] Instalar Debian con disco cifrado. (2026-12-03)
 - [x] SSH solo con llave, actualizaciones automáticas y tapa sin suspender. (2026-12-03)
 - [ ] Preguntar a la facultad dónde se pueden guardar los datos del estudio.
-- [ ] Apartar una IP fija para la laptop en el módem.
-- [ ] Revisar la salud del disco duro (SMART). Si se ve cansado, cambiarlo por un SSD.
-- [ ] Firewall (`ufw`).
+- [x] ~~Apartar una IP fija en el módem~~ → el módem de Starlink no lo permite. En su lugar, se encuentra por nombre con mDNS. (2026-12-03)
+- [x] Revisar la salud del disco duro (SMART): sano. (2026-12-03)
+- [x] Firewall (`ufw`). (2026-12-03)
+- [ ] Vigilar Load_Cycle_Count del disco. Si sube muy rápido, ajustar su ahorro de energía (`hdparm -B`).
+- [ ] Ubicación definitiva de la laptop (¿sala con cable?), a salvo de los gatos.
 - [ ] Instalar Docker.
 - [ ] Elegir túnel: Cloudflare Tunnel (con dominio) o Tailscale Funnel.
 - [ ] PostgreSQL, API y Grafana.

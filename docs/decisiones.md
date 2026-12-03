@@ -6,6 +6,12 @@ Una entrada por decisión: qué se decidió, qué alternativas había y por qué
 
 ---
 
+### 2026-12-03 · El servidor se encuentra por nombre, no por IP fija
+- **Decisión:** dentro de la casa, la laptop se encuentra por su nombre `.local` (mDNS, con `avahi-daemon`) en vez de una IP fija.
+- **Alternativas:** reservar la IP en el módem (el de Starlink no lo permite) o fijarla a mano en la laptop (podría chocar con otro aparato, porque el módem no deja elegir qué números reparte).
+- **Por qué:** funciona aunque el módem cambie el número, y no hay que tocar el módem.
+- **Más adelante:** con el túnel (por ejemplo Tailscale), la laptop tendrá además una dirección estable que sirve también fuera de casa.
+
 ### 2026-12-03 · Así quedó instalada la laptop del servidor (adelantado de la Fase 4)
 - **Decisión:** Debian 13 estable sin escritorio, con el disco **cifrado (LUKS + LVM)**, **Secure Boot encendido**, root apagado (se usa `sudo`), **SSH solo con llave**, actualizaciones de seguridad automáticas **sin reinicio automático** y la tapa sin suspender. Detalles en [servidor.md](tecnico/servidor.md), sección 5.
 - **Alternativas:** Ubuntu Server LTS; disco sin cifrar (arranca solo después de un apagón); apagar Secure Boot; entrar por SSH con contraseña.
