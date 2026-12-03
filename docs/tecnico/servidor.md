@@ -114,7 +114,34 @@ No se apuntan números de serie: el repositorio es público.
 - `smartd` quedó vigilando el disco en segundo plano.
 - Veredicto: **sirve para el servidor**. Sigue en pie cambiarlo por un SSD algún día, y los respaldos son obligatorios de todas formas.
 
-### 5.5 Cosas que conviene saber
+### 5.5 Docker y Jellyfin (2026-12-03)
+
+Primer servicio **personal** del autor (ver la idea 6 en [Ideas.md](../../Ideas.md)): su propio "Netflix" en casa. Va separado de lo que será el servidor de la tesis.
+
+- **Docker** desde los paquetes de Debian (`docker.io` 26.1 y `docker-compose` 2.26), para que las actualizaciones automáticas también lo cuiden. Se usa siempre con `sudo` (no se agregó el usuario al grupo `docker`, porque eso equivale a ser root sin contraseña).
+- **Jellyfin** en lugar de Plex: gratis, de código abierto, sin cuenta en ninguna empresa y con aceleración por hardware sin pagar. Tiene app oficial para Roku.
+- Receta en `/srv/jellyfin/compose.yaml`:
+
+```yaml
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    user: "<uid>:<gid>"          # el usuario del autor, no root
+    network_mode: host           # así el firewall ufw sí lo vigila
+    volumes:
+      - /srv/jellyfin/config:/config
+      - /srv/jellyfin/cache:/cache
+      - /srv/media:/media:ro     # los videos, solo lectura
+    restart: unless-stopped      # arranca solo al encender
+```
+
+- Videos en `/srv/media/peliculas` y `/srv/media/series`. Se copian desde la PC con `scp`.
+- Firewall: puertos **8096/tcp** (la página) y **7359/udp** (para que las apps lo encuentren), solo desde la red de la casa.
+- Probado con un tráiler (MP4, H.264 + AAC): se ve en el navegador de la PC y en un **Roku Express**. En el Roku al principio se detenía en el segundo 0, y se arregló con un ajuste en la app.
+- **Ojo:** las actualizaciones automáticas **no** actualizan los contenedores. Para actualizar Jellyfin: `cd /srv/jellyfin && sudo docker compose pull && sudo docker compose up -d`.
+
+### 5.6 Cosas que conviene saber
 
 - **Después de un apagón, la laptop se queda esperando la frase de cifrado.** Mientras nadie la escriba en la laptop, el servidor no funciona. Por eso no se reinicia sola con las actualizaciones. Así protege los datos; si molesta, más adelante se puede estudiar el desbloqueo remoto.
 - **Arranque en las Acer:** la laptop no recordaba la entrada de arranque de Debian y se quedaba reiniciando. El programa *shim* mostró un menú y se eligió **"Always continue boot"**. Si algún día vuelve a pasar, la alternativa es indicarle a la BIOS que confíe en el archivo de arranque de Debian (*Security → Select an UEFI file as trusted for executing*).
@@ -137,9 +164,13 @@ No se apuntan números de serie: el repositorio es público.
 - [x] Firewall (`ufw`). (2026-12-03)
 - [ ] Vigilar Load_Cycle_Count del disco. Si sube muy rápido, ajustar su ahorro de energía (`hdparm -B`).
 - [ ] Ubicación definitiva de la laptop (¿sala con cable?), a salvo de los gatos.
-- [ ] Instalar Docker.
+- [x] Instalar Docker. (2026-12-03)
 - [ ] Elegir túnel: Cloudflare Tunnel (con dominio) o Tailscale Funnel.
 - [ ] PostgreSQL, API y Grafana.
 - [ ] Respaldos 3-2-1.
 - [ ] Prueba: apagar la laptop 2 h y verificar que no llegan alertas falsas y que no se pierden datos.
-- [ ] Decidir si la laptop también da servicios personales (ver la idea 6 del autor en [Ideas.md](../../Ideas.md)).
+- [x] ~~Decidir si la laptop también da servicios personales~~ → sí, empezando por Jellyfin. (2026-12-03)
+- [ ] Jellyfin: crear usuarios para la familia (sin permisos de administrador).
+- [ ] Jellyfin: una forma cómoda de pasar videos desde la PC (por ejemplo, una carpeta compartida).
+- [ ] Jellyfin: probar la aceleración por hardware del procesador (solo hace falta si algún video se tiene que convertir).
+- [ ] Revisar de vez en cuando si hay versión nueva de Jellyfin.

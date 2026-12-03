@@ -6,6 +6,12 @@ Una entrada por decisión: qué se decidió, qué alternativas había y por qué
 
 ---
 
+### 2026-12-03 · Jellyfin en Docker como primer servicio personal
+- **Decisión:** la laptop también da servicios personales del autor, empezando por **Jellyfin** (videos en casa). Va en **Docker** instalado desde los paquetes de Debian, con red `host` y la carpeta de videos en solo lectura.
+- **Alternativas:** Plex (apps muy pulidas, pero pide cuenta en una empresa y cobra la aceleración por hardware); instalar Jellyfin directo sin Docker; Docker desde el repositorio oficial de Docker.
+- **Por qué:** Jellyfin es gratis, abierto y tiene app para el Roku de la casa. Con Docker, todo queda escrito en un archivo y se puede repetir en otra máquina. Con los paquetes de Debian, las actualizaciones automáticas también cuidan Docker. Con la red `host`, el firewall `ufw` sigue vigilando los puertos (con la red normal de Docker, Docker se lo salta).
+- **Cuidado:** los servicios personales van separados de los datos de la tesis y solo dentro de la casa.
+
 ### 2026-12-03 · El servidor se encuentra por nombre, no por IP fija
 - **Decisión:** dentro de la casa, la laptop se encuentra por su nombre `.local` (mDNS, con `avahi-daemon`) en vez de una IP fija.
 - **Alternativas:** reservar la IP en el módem (el de Starlink no lo permite) o fijarla a mano en la laptop (podría chocar con otro aparato, porque el módem no deja elegir qué números reparte).

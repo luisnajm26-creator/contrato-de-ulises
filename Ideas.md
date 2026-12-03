@@ -57,7 +57,7 @@ En la tesis esto se puede apoyar en el **paternalismo libertario** (Thaler y Sun
 - **Ya existen** launchers minimalistas (Olauncher, Before Launcher…), así que también habría que diferenciarse.
 - **Propuesta:** la app sigue siendo el centro (servicio + datos + contrato) y el launcher es un **modo opcional** más adelante. En la encuesta se puede preguntar si cambiarían su pantalla de inicio. Hay que probar si los Huawei dejan cambiar el launcher predeterminado.
 
-**Tu idea 6 (servidor personal en la misma laptop):** sí se puede: Debian es la base y casi todo eso corre en Docker encima. La instalación de hoy (Debian cifrado, sin escritorio, con SSH) sirve igual para todo. El límite no es Debian, es el equipo: **Celeron N3050 (2 núcleos, muy modesto), 4 GB de RAM y un disco duro HDD de 2016**. Se decide después de terminar el servidor de la tesis, una cosa a la vez.
+**Tu idea 6 (servidor personal en la misma laptop):** *(Actualización 2026-12-03: ya se empezó con **Jellyfin**, que funciona en el Roku de la casa. Ver [servidor.md](docs/tecnico/servidor.md), sección 5.5.)* sí se puede: Debian es la base y casi todo eso corre en Docker encima. La instalación de hoy (Debian cifrado, sin escritorio, con SSH) sirve igual para todo. El límite no es Debian, es el equipo: **Celeron N3050 (2 núcleos, muy modesto), 4 GB de RAM y un disco duro HDD de 2016**. Se decide después de terminar el servidor de la tesis, una cosa a la vez.
 
 | Servicio | ¿Le alcanza a esta laptop? |
 |---|---|

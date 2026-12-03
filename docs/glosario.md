@@ -221,6 +221,16 @@ Si algo sigue sin quedar claro, márcalo con ❓ y lo repasamos.
 
 **Docker** — Una forma de empaquetar programas para que funcionen igual en cualquier computadora.
 
+**Imagen y contenedor** (Docker) — La **imagen** es como un **molde** o una receta: trae un programa con todo lo que necesita. El **contenedor** es lo que sale del molde, ya funcionando. Del mismo molde se pueden sacar varios, y si uno se descompone se tira y se saca otro igual.
+
+**Docker Compose** — Un archivo de texto (`compose.yaml`) que dice qué contenedores levantar y cómo: qué imagen, qué carpetas, qué puertos. Con `docker compose up -d` se levanta todo lo que dice el archivo.
+
+**Jellyfin** — Un programa gratuito y de código abierto para tener tu propio "Netflix" en casa: ordena tus videos con pósters y sinopsis, y los reproduce en el navegador, el teléfono o la tele (por ejemplo, en un Roku).
+
+**Códec** (H.264, AAC…) — La forma en que un video o un audio está "comprimido" dentro del archivo. El MP4 es la caja; el códec es cómo viene empacado lo de adentro. Si la tele entiende el códec, el video se reproduce directo; si no, el servidor tiene que **transcodificar**.
+
+**Transcodificar** — Convertir un video a otro códec mientras se reproduce, para que la tele lo entienda. Es el trabajo más pesado para un procesador modesto, así que conviene tener los videos en formatos comunes (MP4 con H.264 y AAC).
+
 **Grafana** — Un programa para hacer paneles con gráficas en tiempo real.
 
 **Túnel** (Cloudflare Tunnel, Tailscale Funnel) — Una forma de que los teléfonos lleguen a la laptop de tu casa sin abrir puertos en el módem.
