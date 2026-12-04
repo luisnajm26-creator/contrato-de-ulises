@@ -237,6 +237,8 @@ Si algo sigue sin quedar claro, márcalo con ❓ y lo repasamos.
 
 **Túnel** (Cloudflare Tunnel, Tailscale Funnel) — Una forma de que los teléfonos lleguen a la laptop de tu casa sin abrir puertos en el módem.
 
+**VPN / red privada de Tailscale** (*tailnet*) — Una red "invisible" y cifrada que une tus aparatos aunque estén en lugares distintos. Tu teléfono, desde la escuela, puede hablar con el servidor de la casa como si estuviera en el mismo WiFi, y nadie más puede entrar. Cada aparato recibe una dirección que empieza con `100.`.
+
 **CGNAT** — Cuando tu proveedor de internet comparte una misma dirección pública entre varios clientes. Por eso a veces no se puede "abrir un puerto".
 
 **HTTPS** — Conexión cifrada: nadie en el camino puede leer los datos.

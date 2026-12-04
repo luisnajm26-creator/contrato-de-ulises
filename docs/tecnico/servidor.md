@@ -148,7 +148,16 @@ services:
 - Se apagó `nmbd` (una parte vieja de Samba que no hace falta): una puerta menos.
 - Firewall: puerto **445/tcp**, solo desde la red de la casa.
 
-### 5.6 Cosas que conviene saber
+### 5.6 Tailscale: acceso desde fuera de casa (2026-12-04)
+
+- Red privada de Tailscale con la cuenta del autor. Se instaló desde el repositorio oficial de Tailscale para trixie, con actualización automática (`tailscale set --auto-update`), porque las actualizaciones de Debian no cubren ese repositorio.
+- **Sin caducidad de llave**, solo en el servidor (consola web → Machines → *Disable key expiry*), para no quedarse fuera estando lejos.
+- Firewall: por la interfaz `tailscale0` solo entran **SSH (22)** y **Jellyfin (8096)**.
+- Probado desde un teléfono Huawei **con datos móviles**: Tailscale y Jellyfin desde F-Droid, y el tráiler se reproduce.
+- En Android, el nombre `michoserver` no se resolvió. Funciona con la **dirección `100.…`** del servidor, que no cambia (no se apunta aquí).
+- En Huawei hay que dejar a Tailscale fuera de la gestión automática de batería; si no, avisa "MagicSock is not running" y se corta.
+
+### 5.7 Cosas que conviene saber
 
 - **Después de un apagón, la laptop se queda esperando la frase de cifrado.** Mientras nadie la escriba en la laptop, el servidor no funciona. Por eso no se reinicia sola con las actualizaciones. Así protege los datos; si molesta, más adelante se puede estudiar el desbloqueo remoto.
 - **Arranque en las Acer:** la laptop no recordaba la entrada de arranque de Debian y se quedaba reiniciando. El programa *shim* mostró un menú y se eligió **"Always continue boot"**. Si algún día vuelve a pasar, la alternativa es indicarle a la BIOS que confíe en el archivo de arranque de Debian (*Security → Select an UEFI file as trusted for executing*).
@@ -172,7 +181,8 @@ services:
 - [ ] Vigilar Load_Cycle_Count del disco. Si sube muy rápido, ajustar su ahorro de energía (`hdparm -B`).
 - [ ] Ubicación definitiva de la laptop (¿sala con cable?), a salvo de los gatos.
 - [x] Instalar Docker. (2026-12-03)
-- [ ] Elegir túnel: Cloudflare Tunnel (con dominio) o Tailscale Funnel.
+- [x] Acceso privado desde fuera de casa con Tailscale (SSH y Jellyfin). (2026-12-04)
+- [ ] Elegir cómo llegan los teléfonos de los participantes: Tailscale Funnel o Cloudflare Tunnel (con dominio).
 - [ ] PostgreSQL, API y Grafana.
 - [ ] Respaldos 3-2-1.
 - [ ] Prueba: apagar la laptop 2 h y verificar que no llegan alertas falsas y que no se pierden datos.

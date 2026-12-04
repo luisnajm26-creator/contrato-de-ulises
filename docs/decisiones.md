@@ -6,6 +6,13 @@ Una entrada por decisión: qué se decidió, qué alternativas había y por qué
 
 ---
 
+### 2026-12-04 · Tailscale para entrar al servidor desde fuera de casa
+- **Decisión:** el acceso del autor desde fuera (SSH y Jellyfin) va por una red privada de **Tailscale**, sin abrir ningún puerto en el módem.
+- **Alternativas:** abrir puertos (con Starlink no funciona, por el CGNAT); montar una VPN propia con WireGuard o Headscale (más trabajo de mantener).
+- **Por qué:** funciona con CGNAT, va cifrado de aparato a aparato y tiene app en F-Droid para los Huawei sin Google.
+- **Costo que se acepta:** depende de una empresa y de una cuenta. Esa empresa coordina la conexión, pero no ve lo que viaja.
+- **Pendiente:** esto es solo para los aparatos del autor. Cómo llegarán los teléfonos de los participantes del estudio se decide aparte (Funnel o Cloudflare Tunnel).
+
 ### 2026-12-03 · Jellyfin en Docker como primer servicio personal
 - **Decisión:** la laptop también da servicios personales del autor, empezando por **Jellyfin** (videos en casa). Va en **Docker** instalado desde los paquetes de Debian, con red `host` y la carpeta de videos en solo lectura.
 - **Alternativas:** Plex (apps muy pulidas, pero pide cuenta en una empresa y cobra la aceleración por hardware); instalar Jellyfin directo sin Docker; Docker desde el repositorio oficial de Docker.
