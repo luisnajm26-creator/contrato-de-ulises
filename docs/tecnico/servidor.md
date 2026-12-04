@@ -180,6 +180,7 @@ services:
 - [x] Firewall (`ufw`). (2026-12-03)
 - [ ] Vigilar Load_Cycle_Count del disco. Si sube muy rápido, ajustar su ahorro de energía (`hdparm -B`).
 - [ ] Ubicación definitiva de la laptop (¿sala con cable?), a salvo de los gatos.
+  - Ya se probó el cable (2026-12-04): la tarjeta es una Realtek RTL8411b Gigabit (`enp3s0f1`), con su firmware instalado, y enlazó a **1000 Mb/s Full** con el cable y el puerto del router de la PC. Al moverla, falta decirle a Debian que use el cable (`/etc/network/interfaces`). Ojo: este driver solo responde a `ethtool` con la tarjeta encendida (`ip link set enp3s0f1 up`).
 - [x] Instalar Docker. (2026-12-03)
 - [x] Acceso privado desde fuera de casa con Tailscale (SSH y Jellyfin). (2026-12-04)
 - [ ] Elegir cómo llegan los teléfonos de los participantes: Tailscale Funnel o Cloudflare Tunnel (con dominio).
