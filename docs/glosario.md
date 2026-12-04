@@ -231,6 +231,8 @@ Si algo sigue sin quedar claro, márcalo con ❓ y lo repasamos.
 
 **Transcodificar** — Convertir un video a otro códec mientras se reproduce, para que la tele lo entienda. Es el trabajo más pesado para un procesador modesto, así que conviene tener los videos en formatos comunes (MP4 con H.264 y AAC).
 
+**Samba / SMB** (carpeta compartida) — La forma en que Windows comparte carpetas en una red (SMB es el "idioma" y Samba es el programa de Linux que lo habla). Con eso, una carpeta del servidor aparece en el Explorador de Windows como si fuera otra unidad, por ejemplo `M:`, y se copian archivos arrastrándolos.
+
 **Grafana** — Un programa para hacer paneles con gráficas en tiempo real.
 
 **Túnel** (Cloudflare Tunnel, Tailscale Funnel) — Una forma de que los teléfonos lleguen a la laptop de tu casa sin abrir puertos en el módem.

@@ -136,10 +136,17 @@ services:
     restart: unless-stopped      # arranca solo al encender
 ```
 
-- Videos en `/srv/media/peliculas` y `/srv/media/series`. Se copian desde la PC con `scp`.
+- Videos en `/srv/media/peliculas` y `/srv/media/series`. Se copian desde la PC arrastrándolos a la carpeta compartida (ver abajo) o con `scp`.
 - Firewall: puertos **8096/tcp** (la página) y **7359/udp** (para que las apps lo encuentren), solo desde la red de la casa.
 - Probado con un tráiler (MP4, H.264 + AAC): se ve en el navegador de la PC y en un **Roku Express**. En el Roku al principio se detenía en el segundo 0, y se arregló con un ajuste en la app.
 - **Ojo:** las actualizaciones automáticas **no** actualizan los contenedores. Para actualizar Jellyfin: `cd /srv/jellyfin && sudo docker compose pull && sudo docker compose up -d`.
+
+#### Carpeta compartida (Samba)
+
+- `/srv/media` se comparte como `\\<nombre>.local\media`. En la PC del autor aparece como la unidad **M:**.
+- Solo entra el usuario del autor, con una contraseña propia de Samba (`smbpasswd`). Ahí puede copiar y borrar; Jellyfin sigue leyendo en solo lectura.
+- Se apagó `nmbd` (una parte vieja de Samba que no hace falta): una puerta menos.
+- Firewall: puerto **445/tcp**, solo desde la red de la casa.
 
 ### 5.6 Cosas que conviene saber
 
@@ -171,6 +178,6 @@ services:
 - [ ] Prueba: apagar la laptop 2 h y verificar que no llegan alertas falsas y que no se pierden datos.
 - [x] ~~Decidir si la laptop también da servicios personales~~ → sí, empezando por Jellyfin. (2026-12-03)
 - [ ] Jellyfin: crear usuarios para la familia (sin permisos de administrador).
-- [ ] Jellyfin: una forma cómoda de pasar videos desde la PC (por ejemplo, una carpeta compartida).
+- [x] Jellyfin: una forma cómoda de pasar videos desde la PC → carpeta compartida con Samba. (2026-12-03)
 - [ ] Jellyfin: probar la aceleración por hardware del procesador (solo hace falta si algún video se tiene que convertir).
 - [ ] Revisar de vez en cuando si hay versión nueva de Jellyfin.
