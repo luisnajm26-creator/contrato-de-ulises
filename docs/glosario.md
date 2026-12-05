@@ -239,6 +239,10 @@ Si algo sigue sin quedar claro, márcalo con ❓ y lo repasamos.
 
 **VPN / red privada de Tailscale** (*tailnet*) — Una red "invisible" y cifrada que une tus aparatos aunque estén en lugares distintos. Tu teléfono, desde la escuela, puede hablar con el servidor de la casa como si estuviera en el mismo WiFi, y nadie más puede entrar. Cada aparato recibe una dirección que empieza con `100.`.
 
+**Proxy / nodo de salida** (*exit node*) — Un intermediario: tu aparato le pide al proxy que hable con internet por él. Con el nodo de salida de Tailscale, el teléfono en el WiFi de un café manda todo lo que navega, cifrado, hasta la laptop de la casa, y sale a internet por el Starlink. Se prende y se apaga desde la app. No crea ninguna red nueva.
+
+**Punto de acceso** — Un aparato que **crea** una red WiFi a la que otros se conectan (como el módem). No es lo mismo que un proxy: el punto de acceso da la conexión por aire y hay que estar cerca; el proxy solo decide por dónde pasa lo que navegas, y puede estar en otra ciudad.
+
 **CGNAT** — Cuando tu proveedor de internet comparte una misma dirección pública entre varios clientes. Por eso a veces no se puede "abrir un puerto".
 
 **HTTPS** — Conexión cifrada: nadie en el camino puede leer los datos.
