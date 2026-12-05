@@ -159,7 +159,17 @@ services:
 - **Nodo de salida** (*exit node*): el teléfono puede navegar por internet a través de la laptop, por ejemplo en un WiFi público. Se activó el reenvío de tráfico (`/etc/sysctl.d/99-tailscale.conf` con `net.ipv4.ip_forward = 1` y `net.ipv6.conf.all.forwarding = 1`), se ofreció con `tailscale set --advertise-exit-node` y se aprobó en la consola (Machines → *Edit route settings* → *Use as exit node*). En el teléfono se elige en *Exit node* y se apaga al volver a casa. Probado en casa: el tráfico pasa por `tailscale0` y `ufw` no estorbó.
   - Ojo: en la app de Android, *Run as exit node* convierte al **teléfono** en nodo de salida. Debe quedar apagado.
 
-### 5.7 Cosas que conviene saber
+### 5.7 AdGuard Home: bloqueo de anuncios por Tailscale (2026-12-05)
+
+- **AdGuard Home** en Docker (`/srv/adguard/compose.yaml`), con red `host` y `restart: unless-stopped`, igual que Jellyfin. Corre como root dentro del contenedor porque necesita el puerto 53.
+- Panel en el puerto **3000**, abierto solo para la red de la casa. El DNS (puerto **53**) solo se abre por `tailscale0`.
+- Solo lo usan los aparatos con Tailscale: consola de Tailscale → DNS → *Global nameservers* → la dirección `100.…` del servidor, con *Use with exit node* y *Override DNS servers* prendidos.
+- El servidor **no** usa a AdGuard (`tailscale set --accept-dns=false`): si AdGuard falla, la laptop sigue teniendo internet.
+- **No se puso en el módem de Starlink**, aunque tiene la opción *Custom DNS*: la laptop no tiene IP fija y, después de un apagón, espera la frase de cifrado. En los dos casos toda la casa se quedaría sin internet.
+- Si con Tailscale prendido el teléfono "no tiene internet", lo más probable es que la laptop esté apagada: se apaga Tailscale y listo.
+- Primera prueba: un tercio de las consultas del teléfono eran anuncios o rastreadores. Si alguna app falla, se desbloquea su dominio en el *Registro de consultas*.
+
+### 5.8 Cosas que conviene saber
 
 - **Después de un apagón, la laptop se queda esperando la frase de cifrado.** Mientras nadie la escriba en la laptop, el servidor no funciona. Por eso no se reinicia sola con las actualizaciones. Así protege los datos; si molesta, más adelante se puede estudiar el desbloqueo remoto.
 - **Arranque en las Acer:** la laptop no recordaba la entrada de arranque de Debian y se quedaba reiniciando. El programa *shim* mostró un menú y se eligió **"Always continue boot"**. Si algún día vuelve a pasar, la alternativa es indicarle a la BIOS que confíe en el archivo de arranque de Debian (*Security → Select an UEFI file as trusted for executing*).
@@ -187,6 +197,8 @@ services:
 - [x] Acceso privado desde fuera de casa con Tailscale (SSH y Jellyfin). (2026-12-04)
 - [x] Nodo de salida de Tailscale (probado en casa). (2026-12-04)
   - [ ] Probarlo fuera de casa: con el nodo prendido, ipinfo.io debe decir Starlink / SpaceX.
+- [x] AdGuard Home para los aparatos con Tailscale. (2026-12-05)
+- [ ] Caddy (proxy inverso), cuando exista la API de la tesis.
 - [ ] Elegir cómo llegan los teléfonos de los participantes: Tailscale Funnel o Cloudflare Tunnel (con dominio).
 - [ ] PostgreSQL, API y Grafana.
 - [ ] Respaldos 3-2-1.

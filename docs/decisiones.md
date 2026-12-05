@@ -6,6 +6,12 @@ Una entrada por decisión: qué se decidió, qué alternativas había y por qué
 
 ---
 
+### 2026-12-05 · AdGuard Home solo para los aparatos con Tailscale
+- **Decisión:** el bloqueo de anuncios (AdGuard Home en la laptop) lo usan solo los aparatos que tienen Tailscale, configurado en la consola de Tailscale.
+- **Alternativas:** ponerlo como DNS de toda la casa en el módem de Starlink (*Custom DNS*); usar el modo *bypass* con un router propio (cuesta dinero).
+- **Por qué:** si toda la casa dependiera de la laptop, se quedaría sin internet cuando la laptop cambie de dirección (el módem no deja fijarla) o después de un apagón (espera la frase de cifrado). Con Tailscale, si la laptop falla, basta con apagar Tailscale.
+- **Costo que se acepta:** el Roku y los aparatos de la familia no bloquean anuncios.
+
 ### 2026-12-04 · Tailscale para entrar al servidor desde fuera de casa
 - **Decisión:** el acceso del autor desde fuera (SSH y Jellyfin) va por una red privada de **Tailscale**, sin abrir ningún puerto en el módem.
 - **Alternativas:** abrir puertos (con Starlink no funciona, por el CGNAT); montar una VPN propia con WireGuard o Headscale (más trabajo de mantener).
