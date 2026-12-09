@@ -158,6 +158,7 @@ services:
 - En Huawei hay que dejar a Tailscale fuera de la gestión automática de batería; si no, avisa "MagicSock is not running" y se corta.
 - **Nodo de salida** (*exit node*): el teléfono puede navegar por internet a través de la laptop, por ejemplo en un WiFi público. Se activó el reenvío de tráfico (`/etc/sysctl.d/99-tailscale.conf` con `net.ipv4.ip_forward = 1` y `net.ipv6.conf.all.forwarding = 1`), se ofreció con `tailscale set --advertise-exit-node` y se aprobó en la consola (Machines → *Edit route settings* → *Use as exit node*). En el teléfono se elige en *Exit node* y se apaga al volver a casa. Probado en casa: el tráfico pasa por `tailscale0` y `ufw` no estorbó.
   - Ojo: en la app de Android, *Run as exit node* convierte al **teléfono** en nodo de salida. Debe quedar apagado.
+  - **En casa debe estar en *None*.** Si se queda puesto, todo lo que se navega da la vuelta por la tarjeta WiFi vieja de la laptop y el internet se siente lento (pasó el 2026-12-09).
 
 ### 5.7 AdGuard Home: bloqueo de anuncios por Tailscale (2026-12-05)
 
@@ -167,6 +168,7 @@ services:
 - El servidor **no** usa a AdGuard (`tailscale set --accept-dns=false`): si AdGuard falla, la laptop sigue teniendo internet.
 - **No se puso en el módem de Starlink**, aunque tiene la opción *Custom DNS*: la laptop no tiene IP fija y, después de un apagón, espera la frase de cifrado. En los dos casos toda la casa se quedaría sin internet.
 - Si con Tailscale prendido el teléfono "no tiene internet", lo más probable es que la laptop esté apagada: se apaga Tailscale y listo.
+- La alerta **"DNS unavailable"** de la app de Tailscale se puede quedar pegada después de apagar Tailscale. Se borra apagándolo y prendiéndolo. Para descartar el servidor: `tailscale ping <teléfono>` y `docker exec adguard nslookup google.com <dirección 100.… del servidor>`.
 - Primera prueba: un tercio de las consultas del teléfono eran anuncios o rastreadores. Si alguna app falla, se desbloquea su dominio en el *Registro de consultas*.
 
 ### 5.8 Cosas que conviene saber
