@@ -6,6 +6,12 @@ Una entrada por decisión: qué se decidió, qué alternativas había y por qué
 
 ---
 
+### 2026-12-09 · Diun solo avisa, y sin acceso a Docker
+- **Decisión:** Diun avisa de versiones nuevas a partir de una lista escrita a mano. No actualiza nada.
+- **Alternativas:** darle acceso a Docker para que encuentre solo los contenedores; Watchtower, que además actualiza solo.
+- **Por qué:** el acceso a Docker equivale a ser root (por eso tampoco se puso Portainer), y una actualización automática puede romper un servicio sin que nadie esté viendo.
+- **Costo que se acepta:** actualizar a mano y acordarse de agregar los servicios nuevos a la lista.
+
 ### 2026-12-09 · Los avisos del servidor llegan por Telegram
 - **Decisión:** Uptime Kuma avisa de las caídas con un bot de Telegram.
 - **Alternativas:** ntfy, una app hecha solo para recibir avisos.

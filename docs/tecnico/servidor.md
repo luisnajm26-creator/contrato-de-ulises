@@ -15,7 +15,7 @@ La laptop es **dos cosas a la vez**, y cada una se cuida distinto.
 | | Homelab | Servidor de la tesis |
 |---|---|---|
 | **Para quién** | El autor y su familia | Las personas que participan en el estudio |
-| **Qué tiene** | Jellyfin, carpeta compartida, nodo de salida, AdGuard Home, Uptime Kuma | PostgreSQL, API, Grafana, túnel y Caddy |
+| **Qué tiene** | Jellyfin, carpeta compartida, nodo de salida, AdGuard Home, Uptime Kuma, Diun | PostgreSQL, API, Grafana, túnel y Caddy |
 | **Desde cuándo** | 2026-12-03 | Fase 4 (todavía no) |
 | **Si se rompe** | Una molestia | Se pierden o se exponen datos de salud mental |
 | **Forma de trabajar** | Probar sin miedo | Cambios con cuidado y con respaldo |
@@ -258,6 +258,42 @@ services:
 - **Límite:** vive dentro de la laptop. Si la laptop se apaga o se queda sin internet, no puede avisar.
 - Para actualizarlo: `cd /srv/uptime-kuma && sudo docker compose pull && sudo docker compose up -d`.
 
+### 6.5 Diun: avisos de versiones nuevas (2026-12-09)
+
+**Diun** revisa cada 6 horas si salió una versión nueva de los programas que corren en Docker, y avisa por el mismo bot de Telegram. **No actualiza nada solo.**
+
+- Vive en `/srv/diun/`: la receta (`compose.yaml`), la lista de qué revisar (`imagenes.yml`) y `telegram.env`, con el token y el Chat ID (permisos `600`; **no** va al repositorio).
+
+```yaml
+services:
+  diun:
+    image: crazymax/diun:latest
+    container_name: diun
+    command: serve
+    environment:
+      TZ: America/Mexico_City
+      DIUN_WATCH_SCHEDULE: "0 */6 * * *"     # cada 6 horas
+      DIUN_PROVIDERS_FILE_FILENAME: /imagenes.yml
+    env_file: telegram.env
+    volumes:
+      - ./data:/data
+      - ./imagenes.yml:/imagenes.yml:ro
+    restart: unless-stopped
+```
+
+```yaml
+# imagenes.yml
+- name: jellyfin/jellyfin:latest
+- name: adguard/adguardhome:latest
+- name: louislam/uptime-kuma:2-rootless
+- name: crazymax/diun:latest
+```
+
+- No abre ningún puerto.
+- **No se le dio acceso a Docker** (`docker.sock`), como hacen muchas guías, porque equivale a ser root. A cambio, **cada servicio nuevo hay que agregarlo a `imagenes.yml`** y reiniciar con `sudo docker restart diun`.
+- Probado con `sudo docker exec diun diun notif test`: el aviso llegó al teléfono.
+- Cuando avise: `cd /srv/<servicio> && sudo docker compose pull && sudo docker compose up -d`.
+
 ## 7. Pendientes
 
 ### 7.1 La base y el servidor de la tesis
@@ -289,8 +325,8 @@ services:
   - [ ] Probarlo fuera de casa: con el nodo prendido, ipinfo.io debe decir Starlink / SpaceX.
 - [x] AdGuard Home para los aparatos con Tailscale. (2026-12-05)
 - [x] Uptime Kuma con avisos por Telegram. (2026-12-09)
-- [ ] Diun: avisar cuando haya versión nueva de un contenedor.
+- [x] Diun: avisar cuando haya versión nueva de un contenedor. (2026-12-09)
 - [ ] Syncthing: sincronizar carpetas entre aparatos.
 - [ ] Jellyfin: crear usuarios para la familia (sin permisos de administrador).
 - [ ] Jellyfin: probar la aceleración por hardware del procesador (solo hace falta si algún video se tiene que convertir).
-- [ ] Revisar de vez en cuando si hay versión nueva de Jellyfin.
+- [x] ~~Revisar de vez en cuando si hay versión nueva de Jellyfin~~ → ahora avisa Diun. (2026-12-09)
