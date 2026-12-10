@@ -57,7 +57,7 @@ En la tesis esto se puede apoyar en el **paternalismo libertario** (Thaler y Sun
 - **Ya existen** launchers minimalistas (Olauncher, Before Launcher…), así que también habría que diferenciarse.
 - **Propuesta:** la app sigue siendo el centro (servicio + datos + contrato) y el launcher es un **modo opcional** más adelante. En la encuesta se puede preguntar si cambiarían su pantalla de inicio. Hay que probar si los Huawei dejan cambiar el launcher predeterminado.
 
-**Tu idea 6 (servidor personal en la misma laptop):** *(Actualización 2026-12-03: ya se empezó con **Jellyfin**, que funciona en el Roku de la casa. Ver [servidor.md](docs/tecnico/servidor.md), sección 5.5.)* sí se puede: Debian es la base y casi todo eso corre en Docker encima. La instalación de hoy (Debian cifrado, sin escritorio, con SSH) sirve igual para todo. El límite no es Debian, es el equipo: **Celeron N3050 (2 núcleos, muy modesto), 4 GB de RAM y un disco duro HDD de 2016**. Se decide después de terminar el servidor de la tesis, una cosa a la vez.
+**Tu idea 6 (servidor personal en la misma laptop):** *(Actualización 2026-12-03: ya se empezó con **Jellyfin**, que funciona en el Roku de la casa. Ver [servidor.md](docs/tecnico/servidor.md), sección 6.1.)* sí se puede: Debian es la base y casi todo eso corre en Docker encima. La instalación de hoy (Debian cifrado, sin escritorio, con SSH) sirve igual para todo. El límite no es Debian, es el equipo: **Celeron N3050 (2 núcleos, muy modesto), 4 GB de RAM y un disco duro HDD de 2016**. Se decide después de terminar el servidor de la tesis, una cosa a la vez.
 
 | Servicio | ¿Le alcanza a esta laptop? |
 |---|---|
@@ -74,6 +74,10 @@ Propuestas de Claude para la misma laptop:
 - **AdGuard Home** (o Pi-hole): bloquea anuncios y rastreadores para toda la red de la casa. Muy ligero. Podría ser el "panel de la red".
 - **Uptime Kuma**: avisa si algún servicio se cae. Le sirve también al servidor de la tesis.
 - **La mejora que más rinde:** cambiar el HDD por un SSD. Después, si se puede, más RAM.
+- **Diun** (o Watchtower): avisa cuando hay versión nueva de un contenedor. Hace falta porque las actualizaciones automáticas de Debian no actualizan Docker. *(2026-12-09)*
+- **Restic** (o Kopia): respaldos cifrados y automáticos. Primero para los datos de la tesis, y después para el homelab. *(2026-12-09)*
+- **Un vigilante fuera de casa** (como Healthchecks.io): Uptime Kuma no puede avisar si se apaga la laptop entera; algo externo que espere una señal suya cada pocos minutos sí. Le sirve al servidor de la tesis. *(2026-12-09)*
+- **Portainer: mejor no.** Da acceso total a Docker (equivale a ser root) y con SSH y Compose ya alcanza. *(2026-12-09)*
 
 Dos cuidados:
 - **Los datos del estudio van primero.** Son datos de salud mental de personas reales: cada servicio extra es una puerta más que cuidar. Los servicios personales, solo dentro de Tailscale (nunca públicos) y separados de la base de datos de la tesis.

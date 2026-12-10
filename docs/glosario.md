@@ -245,6 +245,14 @@ Si algo sigue sin quedar claro, márcalo con ❓ y lo repasamos.
 
 **AdGuard Home** — Un DNS propio con lista negra: cuando un aparato pregunta por un dominio de anuncios o rastreadores, contesta "no existe" y el anuncio no carga. No puede quitar los anuncios que vienen del mismo lugar que el contenido (como los de YouTube).
 
+**Uptime Kuma** — Un vigilante: cada minuto toca la puerta de cada servicio y, si no contesta, te manda un aviso. Cada cosa que vigila se llama **monitor**.
+
+**Bot** (de Telegram) — Una cuenta de Telegram que maneja un programa en vez de una persona. Uptime Kuma usa una para escribirte. Su **token** es como su contraseña: quien lo tenga puede escribir haciéndose pasar por el bot.
+
+**Homelab** — "Laboratorio en casa": aparatos propios donde se aprende y se prueba. Si algo se rompe, no pasa nada grave; se arregla y se aprende. En este proyecto: Jellyfin, AdGuard, Uptime Kuma y el nodo de salida de Tailscale.
+
+**Servidor de producción** — Un servidor del que otras personas dependen: tiene que estar siempre encendido, cambiar poco y cuidar sus datos. En este proyecto será el servidor de la tesis, con los datos de los participantes. Por eso comparte la laptop con el homelab bajo unas reglas.
+
 **Punto de acceso** — Un aparato que **crea** una red WiFi a la que otros se conectan (como el módem). No es lo mismo que un proxy: el punto de acceso da la conexión por aire y hay que estar cerca; el proxy solo decide por dónde pasa lo que navegas, y puede estar en otra ciudad.
 
 **CGNAT** — Cuando tu proveedor de internet comparte una misma dirección pública entre varios clientes. Por eso a veces no se puede "abrir un puerto".

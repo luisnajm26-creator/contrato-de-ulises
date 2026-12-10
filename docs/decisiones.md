@@ -6,6 +6,18 @@ Una entrada por decisión: qué se decidió, qué alternativas había y por qué
 
 ---
 
+### 2026-12-09 · Los avisos del servidor llegan por Telegram
+- **Decisión:** Uptime Kuma avisa de las caídas con un bot de Telegram.
+- **Alternativas:** ntfy, una app hecha solo para recibir avisos.
+- **Por qué:** funciona en el Huawei sin Google y no necesita el DNS de la casa, así que si lo que se cae es AdGuard, lo más probable es que el aviso llegue igual.
+- **Costo que se acepta:** los avisos pasan por los servidores de Telegram. Solo dicen qué servicio se cayó; **nunca deben llevar datos de participantes**.
+
+### 2026-12-09 · La laptop es homelab y servidor de la tesis a la vez
+- **Decisión:** la misma laptop da servicios personales (homelab) y, en la Fase 4, dará el servidor de la tesis. Comparten la base (Debian cifrado, SSH con llave, firewall, Docker, Tailscale) y se separan con unas reglas: datos de la tesis aparte, puertas distintas, si falta memoria manda la tesis, sin experimentos durante el estudio y respaldos de la tesis primero. [servidor.md](tecnico/servidor.md) se reorganizó en esas dos partes.
+- **Alternativas:** una segunda máquina para el homelab (más gasto y más cosas que cuidar); dejar la laptop solo para la tesis (se pierde lo que se aprende con el homelab).
+- **Por qué:** el homelab sirve para aprender lo mismo que pide el servidor de la tesis, y hoy la laptop está libre. Lo que se cuida es que un experimento no tumbe datos de personas reales.
+- **Costo que se acepta:** 4 GB de RAM para todo. Las reglas son propuestas y se confirman en la Fase 4.
+
 ### 2026-12-05 · AdGuard Home solo para los aparatos con Tailscale
 - **Decisión:** el bloqueo de anuncios (AdGuard Home en la laptop) lo usan solo los aparatos que tienen Tailscale, configurado en la consola de Tailscale.
 - **Alternativas:** ponerlo como DNS de toda la casa en el módem de Starlink (*Custom DNS*); usar el modo *bypass* con un router propio (cuesta dinero).
