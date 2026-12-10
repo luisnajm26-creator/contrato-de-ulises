@@ -246,12 +246,13 @@ services:
 ```
 
 - Panel en el puerto **3001**, abierto solo para la red de la casa. Base de datos SQLite.
-- Dos monitores, con 3 reintentos para no dar falsas alarmas:
+- Tres monitores, con 3 reintentos para no dar falsas alarmas:
 
 | Monitor | Cómo revisa | Qué comprueba |
 |---|---|---|
 | Jellyfin | HTTP a `http://localhost:8096/health` | Que Jellyfin conteste |
 | AdGuard (DNS) | Le pregunta `google.com` a `127.0.0.1`, puerto 53 | Que de verdad resuelva nombres, no solo que esté encendido |
+| Syncthing | HTTP a `http://localhost:8384/rest/noauth/health` | Que Syncthing conteste |
 
 - Los avisos los manda un bot propio (creado con **@BotFather**), configurado en Ajustes → Notificaciones. El token **no** se guarda en este repositorio.
 - Probado: con `sudo docker stop jellyfin` llegó el aviso de caída al teléfono, y con `sudo docker start jellyfin`, el de recuperación.
@@ -287,6 +288,7 @@ services:
 - name: adguard/adguardhome:latest
 - name: louislam/uptime-kuma:2-rootless
 - name: crazymax/diun:latest
+- name: syncthing/syncthing:latest
 ```
 
 - No abre ningún puerto.
@@ -356,7 +358,7 @@ services:
 - [x] Uptime Kuma con avisos por Telegram. (2026-12-09)
 - [x] Diun: avisar cuando haya versión nueva de un contenedor. (2026-12-09)
 - [x] Syncthing entre el servidor, la PC y el teléfono. (2026-12-09)
-- [ ] Agregar Syncthing a la lista de Diun y a Uptime Kuma.
+- [x] Agregar Syncthing a la lista de Diun y a Uptime Kuma. (2026-12-09)
 - [ ] Jellyfin: crear usuarios para la familia (sin permisos de administrador).
 - [ ] Jellyfin: probar la aceleración por hardware del procesador (solo hace falta si algún video se tiene que convertir).
 - [x] ~~Revisar de vez en cuando si hay versión nueva de Jellyfin~~ → ahora avisa Diun. (2026-12-09)
