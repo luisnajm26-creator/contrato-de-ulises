@@ -249,9 +249,11 @@ Si algo sigue sin quedar claro, márcalo con ❓ y lo repasamos.
 
 **Diun** — Un avisador de actualizaciones: cada tanto pregunta si salió una versión nueva de los programas del servidor y te lo dice. Actualizar sigue siendo decisión tuya.
 
+**Syncthing** — Mantiene una carpeta igual en varios aparatos: guardas un archivo en la PC y aparece solo en el teléfono. **Sincronizar no es respaldar:** si lo borras en uno, se borra en todos.
+
 **Bot** (de Telegram) — Una cuenta de Telegram que maneja un programa en vez de una persona. Uptime Kuma usa una para escribirte. Su **token** es como su contraseña: quien lo tenga puede escribir haciéndose pasar por el bot.
 
-**Homelab** — "Laboratorio en casa": aparatos propios donde se aprende y se prueba. Si algo se rompe, no pasa nada grave; se arregla y se aprende. En este proyecto: Jellyfin, AdGuard, Uptime Kuma, Diun y el nodo de salida de Tailscale.
+**Homelab** — "Laboratorio en casa": aparatos propios donde se aprende y se prueba. Si algo se rompe, no pasa nada grave; se arregla y se aprende. En este proyecto: Jellyfin, AdGuard, Uptime Kuma, Diun, Syncthing y el nodo de salida de Tailscale.
 
 **Servidor de producción** — Un servidor del que otras personas dependen: tiene que estar siempre encendido, cambiar poco y cuidar sus datos. En este proyecto será el servidor de la tesis, con los datos de los participantes. Por eso comparte la laptop con el homelab bajo unas reglas.
 

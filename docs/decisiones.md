@@ -6,6 +6,12 @@ Una entrada por decisión: qué se decidió, qué alternativas había y por qué
 
 ---
 
+### 2026-12-09 · Syncthing para tener las mismas carpetas en todos los aparatos
+- **Decisión:** Syncthing en el servidor (Docker), la PC y el teléfono.
+- **Alternativas:** Nextcloud; la nube de una empresa.
+- **Por qué:** es mucho más ligero que Nextcloud para esta laptop, no pide cuenta y funciona en el Huawei sin Google.
+- **Costo que se acepta:** no es un respaldo, y la app del teléfono la mantiene la comunidad. Los datos de la tesis nunca van en una carpeta sincronizada.
+
 ### 2026-12-09 · Diun solo avisa, y sin acceso a Docker
 - **Decisión:** Diun avisa de versiones nuevas a partir de una lista escrita a mano. No actualiza nada.
 - **Alternativas:** darle acceso a Docker para que encuentre solo los contenedores; Watchtower, que además actualiza solo.

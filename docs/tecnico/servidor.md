@@ -15,7 +15,7 @@ La laptop es **dos cosas a la vez**, y cada una se cuida distinto.
 | | Homelab | Servidor de la tesis |
 |---|---|---|
 | **Para quién** | El autor y su familia | Las personas que participan en el estudio |
-| **Qué tiene** | Jellyfin, carpeta compartida, nodo de salida, AdGuard Home, Uptime Kuma, Diun | PostgreSQL, API, Grafana, túnel y Caddy |
+| **Qué tiene** | Jellyfin, carpeta compartida, nodo de salida, AdGuard Home, Uptime Kuma, Diun, Syncthing | PostgreSQL, API, Grafana, túnel y Caddy |
 | **Desde cuándo** | 2026-12-03 | Fase 4 (todavía no) |
 | **Si se rompe** | Una molestia | Se pierden o se exponen datos de salud mental |
 | **Forma de trabajar** | Probar sin miedo | Cambios con cuidado y con respaldo |
@@ -294,6 +294,35 @@ services:
 - Probado con `sudo docker exec diun diun notif test`: el aviso llegó al teléfono.
 - Cuando avise: `cd /srv/<servicio> && sudo docker compose pull && sudo docker compose up -d`.
 
+### 6.6 Syncthing: la misma carpeta en todos los aparatos (2026-12-09)
+
+**Syncthing** mantiene una carpeta igual en el servidor, la PC y el teléfono, sin pasar por la nube de nadie. **No es un respaldo:** lo que se borra en un aparato se borra en todos.
+
+- Receta en `/srv/syncthing/compose.yaml`:
+
+```yaml
+services:
+  syncthing:
+    image: syncthing/syncthing:latest
+    container_name: syncthing
+    environment:
+      PUID: <uid>                  # el usuario del autor, no root
+      PGID: <gid>
+      STGUIADDRESS: 0.0.0.0:8384   # para abrir el panel desde la PC
+    network_mode: host
+    volumes:
+      - /srv/syncthing/data:/var/syncthing
+    restart: unless-stopped
+```
+
+- Panel en el puerto **8384**, con usuario y contraseña, abierto solo para la red de la casa.
+- Firewall: **22000** (sincronizar) desde la casa y por `tailscale0`; **21027/udp** (encontrarse) solo desde la casa.
+- En la PC se usa **SyncTrayzor v2** y en el teléfono, **Syncthing-Fork** (F-Droid).
+- Los archivos quedan en `/srv/syncthing/data/`. La primera carpeta compartida es `Sincronizado`.
+- Probado: un archivo creado en la PC llegó al servidor y al teléfono.
+- **Los datos de la tesis nunca van en una carpeta sincronizada.**
+- Para actualizarlo: `cd /srv/syncthing && sudo docker compose pull && sudo docker compose up -d`.
+
 ## 7. Pendientes
 
 ### 7.1 La base y el servidor de la tesis
@@ -326,7 +355,8 @@ services:
 - [x] AdGuard Home para los aparatos con Tailscale. (2026-12-05)
 - [x] Uptime Kuma con avisos por Telegram. (2026-12-09)
 - [x] Diun: avisar cuando haya versión nueva de un contenedor. (2026-12-09)
-- [ ] Syncthing: sincronizar carpetas entre aparatos.
+- [x] Syncthing entre el servidor, la PC y el teléfono. (2026-12-09)
+- [ ] Agregar Syncthing a la lista de Diun y a Uptime Kuma.
 - [ ] Jellyfin: crear usuarios para la familia (sin permisos de administrador).
 - [ ] Jellyfin: probar la aceleración por hardware del procesador (solo hace falta si algún video se tiene que convertir).
 - [x] ~~Revisar de vez en cuando si hay versión nueva de Jellyfin~~ → ahora avisa Diun. (2026-12-09)
